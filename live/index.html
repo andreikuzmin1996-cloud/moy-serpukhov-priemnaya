@@ -37,6 +37,14 @@ button.spot.alt{position:absolute;transform:translate(-50%,-50%);padding:0;width
 .tile{padding:12px}.tile .rendered{margin:-12px -12px 8px}.tile .atlas{aspect-ratio:2;margin-block:calc(25% + 1px) calc(25% + 20px)}.tile h3{overflow-wrap:anywhere}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media(prefers-reduced-motion:reduce){*,*:after,*:before{animation:none!important;transition:none!important}.flake{display:none}}.stack>.tile{display:grid;grid-template-columns:37% 1fr;gap:6px 12px;align-content:center;min-height:132px}.stack>.tile>div:first-child{grid-row:1/5;align-self:center;overflow:hidden;border-radius:12px;background:#081021}.stack>.tile .rendered{margin:0}.stack>.tile>button,.stack>.tile>h3,.stack>.tile>p{grid-column:2;margin:0;align-self:center}.stack>.tile button{padding:10px 4px}.stack>.tile .atlas{margin:25% 0}.arcade-banner .rendered{margin:0 auto;width:85%}.arcade-banner{background:linear-gradient(#142439,#060e1e 54%,#121e32)}.arcade-banner h3{color:#ffd58b}
+
+.quest h2{margin:12px 0}.quest .scoreline{display:block;color:#ffda90;font-size:14px;margin:12px 0}.field{display:grid;gap:5px;touch-action:manipulation}.field.delivery{grid-template-columns:repeat(6,1fr)}.field.memory{grid-template-columns:repeat(4,1fr)}
+.quest .field button.alt{aspect-ratio:1;padding:0;margin:0;min-width:0;border-radius:10px;font-size:clamp(18px,5vw,25px);opacity:1;color:#7194bb;background:#0a192d}
+.quest .field .alt.block{background:repeating-linear-gradient(45deg,#263953 0 5px,#344966 5px 8px)}
+.quest .field .alt.near{border:2px solid #78d7f0;background:#163e55}.quest .field .alt.me{background:#ffcb78;color:#162037}.quest .field .alt.drop{color:#ffcb78}.quest .field .alt.finish{color:#80ffe1}
+.quest .field .alt.back{background:radial-gradient(ellipse at top,#325681,#152b4c);color:#85bdec}.quest .field .alt.turned{background:#ffd28a;color:#14243a;animation:flipCard .18s ease-out}.quest .field .alt.matched{color:#84eed5;background:#134348}.field .glyph{margin:auto;width:52%;height:auto}.field .glyph svg{display:block}
+.trackbar{height:92px;margin:24px 6px;position:relative;background:repeating-linear-gradient(90deg,#0b172b 0 9%,#1d334d 9% 10%);border-radius:14px}.zone,.needle{position:absolute;height:100%;border-radius:9px}.zone{background:#23b9a2;box-shadow:0 0 20px #25fede44}.needle{width:5px;top:-8%;height:116%;background:#fff;box-shadow:0 0 12px #fff;transform:translateX(-50%)}.signal button{min-height:60px}.quest .hint{color:#ffd58b;font-size:14px}.hint:empty{margin:0}.quest button{touch-action:manipulation}
+@keyframes flipCard{from{transform:rotateY(80deg)}}
 </style><link rel="stylesheet" href="town.css"><link rel="stylesheet" href="atlas.css"><link rel="stylesheet" href="shops.css"></head><body><main><header><div><div class="brand">LIVE<span>CITY</span></div><div class="eyebrow" style="margin-top:6px">СЕРПУХОВ</div></div><div class="row"><button id="sound" class="alt sound-toggle" aria-label="Звуковые эффекты">ЗВУК ВЫКЛ</button><span class="chip">4.0</span></div></header><div id="status" class="status hide" role="status"></div><section id="gate"><div class="hero"><div class="eyebrow accent">НОВЫЙ ГОРОД. НОВАЯ ЖИЗНЬ.</div><h1>Начни<br>с <span class="accent">нуля.</span></h1><p>Заработай на первую тачку, собери коллекцию и создай свою историю.</p></div><div class="panel intro"><h2>Вход в город</h2><p>Эксклюзивно для подписчиков «Мой Серпухов».</p><a class="cta" href="https://t.me/moi_serpuhov">Подписаться</a><button class="alt" id="check">Проверить подписку</button><p class="note">Запускай игру через @serpuhov_live_bot.</p></div></section><section id="app" class="hide"><div id="screen"></div></section><footer>LIVE CITY · Игровые деньги не имеют реальной стоимости.</footer></main><nav id="nav" class="nav hide" aria-label="Навигация"></nav><script>
 const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();const $=id=>document.getElementById(id);let state=null,tab='home',busy=false,clock=null,noticeTimer=null;const api='https://poerjmdvjiceepeuxdbv.supabase.co/functions/v1/serpuhov-live';
 const money=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₵';
@@ -76,45 +84,121 @@ function beginRace(x){if(busy||racing)return;racing=true;const o=el('div',undefi
 function introSplash(){if(!tg?.initData)return;const s=el('div',undefined,document.body,'splash');const logo=el('div','LIVE',s,'brand');el('span','CITY',logo);el('div','СЕРПУХОВ / ONLINE',s,'eyebrow');el('div',undefined,s,'splash-track');setTimeout(()=>s.remove(),850)}
 function podium(p,rows){if(!rows.length)return;const box=el('div',undefined,p,'podium');for(const x of rows.slice(0,3)){const a=el('div',undefined,box,'step');el('b','#'+x.position,a);el('strong',x.nickname,a);el('small',(['xp','wins'].includes(state.metric)?String(x.score):money(x.score))+(state.metric==='business'?'/ч':''),a)}}
 let round=null,roundTimer=null;
-const modes=[{id:'delivery',title:'Курьерская доставка',desc:'Пройди маршрут по городским кварталам. Велосипед увеличивает оплату.',icon:'↗'},{id:'memory',title:'Код доступа',desc:'Запомни последовательность сигналов и повтори её.',icon:'▦'},{id:'signal',title:'Светофор',desc:'Следуй световым командам по одной за раз.',icon:'◉'}];
+const modes=[{id:'delivery',title:'Последний заказ',desc:'Ты — ◆. Касайся соседних клеток, развези три заказа ▣ и доберись до флага ⚑. Выбирай порядок сам.',icon:'◆'},{id:'memory',title:'Двойники',desc:'Найди шесть пар за 12 попыток. Открывай по две карты и запоминай, где спрятаны значки.',icon:'✦'},{id:'signal',title:'Пульс города',desc:'Жми, когда бегунок в бирюзовой зоне. После каждого попадания он ускоряется. Три промаха — поражение.',icon:'◉'}];
 const directions=['↑','→','↓','←'], colors=['СИНИЙ','ЛАЙМ','ФИОЛЕТ','ЯНТАРЬ'];
-function resetRound(){clearTimeout(roundTimer);round=null}
+function resetRound(){clearTimeout(roundTimer);cancelAnimationFrame(round?.frame);round=null}
 function startActivity(kind){if(busy)return;resetRound();call('play_start',{kind})}
 function progressBar(p,n,max){const m=el('div',undefined,p,'activity-progress');el('i',undefined,m).style.width=Math.min(100,n/max*100)+'%'}
 function activitySummary(p){const a=state.activity||{deliveries:0,puzzles:0,bonus:false};const h=panel(p,'activity-banner');el('div','ЕЖЕДНЕВНЫЕ МИССИИ',h,'eyebrow accent');el('h3','День в городе',h);el('p','Доставки: '+a.deliveries+'/5',h);progressBar(h,a.deliveries,5);el('p','Мини-игры: '+a.puzzles+'/3',h);progressBar(h,a.puzzles,3);if(tab==='play'){const bt=b(h,a.bonus?'Бонус получен ✓':'Забрать бонус · +250 ₵',()=>call('play_bonus'));bt.disabled=a.bonus||a.deliveries<5||a.puzzles<3;}else b(h,'Играть и зарабатывать',()=>go('play'))}
-function deliveryMap(p,steps){const m=el('div',undefined,p,'activity-map');const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 300 140');svg.setAttribute('aria-hidden','true');let art='<rect width="300" height="140" fill="#141e2e"/><path d="M0 30H300M0 70H300M0 110H300M30 0V140M90 0V140M150 0V140M210 0V140M270 0V140" stroke="#4a5672" stroke-width="10"/>';for(let x=45;x<280;x+=60)for(let y=42;y<120;y+=40)art+='<rect x="'+x+'" y="'+y+'" width="30" height="17" rx="3" fill="#52618c"/>';let xx=150,yy=70;const pts=[[xx,yy]];for(const digit of steps){xx+=digit==='1'?20:digit==='3'?-20:0;yy+=digit==='0'?-10:digit==='2'?10:0;pts.push([xx,yy])}art+='<polyline points="'+pts.map(z=>z.join(',')).join(' ')+'" fill="none" stroke="#d5ff51" stroke-width="3" stroke-dasharray="4 3"/>';const loc=pts[Math.min(round?.answer.length||0,pts.length-1)];art+='<circle cx="'+loc[0]+'" cy="'+loc[1]+'" r="7" fill="#d5ff51" stroke="#fff" stroke-width="2"/><circle cx="'+xx+'" cy="'+yy+'" r="4" fill="#f3a5ff"/>';svg.innerHTML=art;m.append(svg)}
-function drawActivity(p){const a=state.activity||{};if(!round||!a.code||round.code!==a.code||round.kind!==a.kind)return;const m=panel(p,'activity-game');const k=round.kind,code=round.code;el('h3',modes.find(x=>x.id===k).title,m);el('p',round.phase==='show'?'Запоминай сигналы…':round.answer.length===code.length?'Маршрут завершён. Забери награду.':k==='delivery'?'Выбирай следующее направление по маршруту.':k==='signal'?'Нажми кнопку текущего сигнала.':'Повтори код по памяти.',m);
-if(k==='delivery')deliveryMap(m,code);
-const strip=el('div',undefined,m,'route-strip');for(let i=0;i<code.length;i++){const visible=k==='delivery'||(k==='signal'&&i===round.answer.length)||round.phase==='show';el('span',i<round.answer.length?'✓':visible?(k==='delivery'?directions[+code[i]]:String(+code[i]+1)):'•',strip,i<round.answer.length?'done':'')}
-const g=el('div',undefined,m,'activity-grid');for(let i=0;i<4;i++){const key=b(g,k==='delivery'?directions[i]:String(i+1)+' · '+colors[i],()=>{if(round.phase==='show'||round.answer.length>=code.length)return;if(code[round.answer.length]!==String(i)){round.answer='';msg('Ошибка! Попробуй последовательность снова.');if(k==='memory'){round.phase='show';clearTimeout(roundTimer);roundTimer=setTimeout(()=>{if(round){round.phase='input';render()}},2200)}render();return}round.answer+=i;effectTone();render()},'alt');key.disabled=round.phase==='show'||round.answer.length===code.length;}
-if(round.answer.length===code.length){const finish=b(m,'Завершить · получить награду',()=>call('play_finish',{answer:round.answer}));finish.disabled=busy;}
-b(m,'Отменить раунд',()=>{resetRound();render()},'alt')}
-function playScreen(p){title(p,'Активности');wallet(p);b(p,'Городские события и награды',()=>go('events'),'alt');activitySummary(p);arcadeCard(p);if(round){drawActivity(p);return}const a=state.activity||{};for(const x of modes){const h=panel(p,'activity-card');el('div',x.icon+' / ГОРОДСКАЯ МИССИЯ',h,'eyebrow accent');el('h3',x.title,h);el('p',x.desc,h);const price=x.id==='delivery'?(state.assets.includes('bike')?70:40):35;const bt=b(h,'Начать · +'+money(price),()=>startActivity(x.id));bt.disabled=(x.id==='delivery'?a.deliveries:a.puzzles)>=30;}el('p','Награды за 30 доставок и 30 мини-игр в сутки. Новый день начинается по Москве. Игровая валюта не имеет реальной стоимости.',p,'note');}
+function neighbors(i){return [i-6,i+6,i-1,i+1].filter(j=>j>=0&&j<36&&Math.abs(j%6-i%6)<=1)}
+function roadPuzzle(shuffle){
+ for(let attempt=0;attempt<80;attempt++){
+ const cells=shuffle(Array.from({length:34},(_,i)=>i+1)),walls=cells.slice(0,8),drops=cells.slice(8,11);
+ const queue=[[30,0,0]],seen=new Set();
+ if(cells.slice(0,11).includes(30)||cells.slice(0,11).includes(5))continue;
+ for(let idx=0;idx<queue.length;idx++){
+ const [pos,mask,steps]=queue[idx],id=pos*8+mask;if(seen.has(id))continue;seen.add(id);
+ if(pos===5&&mask===7){if(steps>=14&&steps<=24)return {walls,drops,limit:steps+2};break}
+ for(const n of neighbors(pos))if(!walls.includes(n))queue.push([n,mask|(1<<drops.indexOf(n)&7),steps+1])
+ }}
+ return {walls:[1,7,13,16,19,21,28],drops:[0,31,17],limit:22}
+}
+function mission(kind,code){
+ let seed=parseInt(code,4)+197;
+ const rnd=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+ const r={kind,code,started:performance.now(),tries:0};
+ if(kind==='delivery')Object.assign(r,roadPuzzle(shuffle));
+ if(kind==='memory')r.cards=shuffle([0,1,2,3,4,5,0,1,2,3,4,5]);
+ if(kind==='signal')r.targets=Array.from({length:6},(_,i)=>(i%2?62:17)+rnd()*21);
+ restartMission(r);return r
+}
+function restartMission(r){clearTimeout(roundTimer);cancelAnimationFrame(r.frame);Object.assign(r,{done:false,lost:false,pos:30,path:[30],found:[],open:[],pairs:[],moves:0,hits:0,miss:0,locked:false,tries:r.tries+1,info:''})}
+function drawActivity(p){
+ const r=round,k=r.kind,m=panel(p,'quest'),model=modes.find(v=>v.id===k);
+ el('div','ГОРОДСКАЯ МИССИЯ   /   ПОПЫТКА '+r.tries,m,'eyebrow accent');el('h2',model.title,m);
+ el('p',model.desc,m);const stat=el('strong','',m,'scoreline'),field=el('div',undefined,m,'field '+k),line=el('p','',m,'hint'),actions=el('div',undefined,m);
+ function paint(){
+ if(round!==r||!m.isConnected)return;
+if(performance.now()-r.started>290000){field.replaceChildren();actions.replaceChildren();line.textContent='Время раунда вышло';b(actions,'Новый раунд',()=>startActivity(k));b(actions,'К списку игр',()=>{resetRound();render()},'alt');return}
+ cancelAnimationFrame(r.frame);field.replaceChildren();actions.replaceChildren();line.textContent=r.info;
+ if(k==='delivery'){
+ stat.textContent='Заказы '+r.found.length+'/3   ·   Осталось ходов '+(r.limit-r.moves);
+ const near=neighbors(r.pos);
+ for(let i=0;i<36;i++){
+ const wall=r.walls.includes(i),drop=r.drops.includes(i)&&!r.found.includes(i),can=near.includes(i)&&!wall;
+ const z=b(field,i===r.pos?'◆':wall?'':drop?'▣':i===5?'⚑':r.path.includes(i)?'·':'',()=>{
+ if(!can||r.done||r.lost)return;
+ r.pos=i;r.path.push(i);r.moves++;if(drop){r.found.push(i);effectTone()}
+ r.done=i===5&&r.found.length===3;r.lost=!r.done&&r.moves>=r.limit;
+ r.info=i===5&&!r.done?'Остались заказы на карте':r.found.length===3?'Все заказы доставлены. Вернись к флагу.':'';paint()
+ },'alt '+(can?'near ':'')+(i===r.pos?'me':wall?'block':drop?'drop':i===5?'finish':''));
+ z.disabled=!can||r.lost||r.done;z.setAttribute('aria-label','Клетка '+(i+1)+' '+z.textContent)
+ }
+ }else if(k==='memory'){
+ stat.textContent='Пары '+(r.pairs.length/2)+'/6   ·   Осталось попыток '+(12-r.moves);
+ r.cards.forEach((v,i)=>{
+ const matched=r.pairs.includes(i),shown=matched||r.open.includes(i);
+ const btn=b(field,'',()=>{
+ if(r.locked||shown||r.done||r.lost)return;
+ r.open.push(i);if(r.open.length===2){
+ r.moves++;r.locked=true;const ok=r.cards[r.open[0]]===v;
+ roundTimer=setTimeout(()=>{if(round!==r)return;if(ok){r.pairs.push(...r.open);effectTone()}r.open=[];r.locked=false;r.done=r.pairs.length===12;r.lost=!r.done&&r.moves>=12;paint()},ok?300:760)
+ }paint()
+ },'alt '+(matched?'matched':shown?'turned':'back'));
+ if(shown)glyph(btn,['shop','events','business','play','gift','work'][v]);else btn.textContent='✦';
+ btn.disabled=matched||r.done||r.lost;btn.setAttribute('aria-label','Карта '+(i+1)+(shown?' · '+(v+1):''))
+ })
+ }else{
+ stat.textContent='Попадания '+r.hits+'/6   ·   Ошибки '+r.miss+'/3';
+ const track=el('div',undefined,field,'trackbar'),zone=el('div',undefined,track,'zone'),needle=el('div',undefined,track,'needle');
+ const center=r.targets[Math.min(5,r.hits)],width=28-2*r.hits;
+ zone.style.left=(center-width/2)+'%';zone.style.width=width+'%';
+ let pos=0,begin=performance.now(),last=begin;
+ function tick(t){if(round!==r||!field.isConnected||r.done||r.lost)return;
+ if(t-last>150)begin+=t-last;last=t;const u=(t-begin)/(1540-r.hits*105);pos=50-49*Math.cos(Math.PI*u);needle.style.left=pos+'%';r.frame=requestAnimationFrame(tick)}
+ if(!r.done&&!r.lost){
+ r.frame=requestAnimationFrame(tick);
+ const hit=b(field,'Поймать импульс',()=>{
+ if(r.locked||r.done||r.lost)return;r.locked=true;cancelAnimationFrame(r.frame);
+ if(Math.abs(pos-center)<=width/2){r.hits++;r.info='В точку!';effectTone()}else{r.miss++;r.info='Мимо!'}
+ line.textContent=r.info;r.done=r.hits===6;r.lost=r.miss===3;
+ roundTimer=setTimeout(()=>{r.locked=false;paint()},410)
+ });hit.style.touchAction='manipulation'
+ }}
+ if(r.done){line.textContent='Миссия выполнена!';const collect=b(actions,'Забрать награду',()=>call('play_finish',{answer:r.code}));const wait=3200-(performance.now()-r.started);if(wait>0){collect.disabled=true;roundTimer=setTimeout(()=>collect.disabled=false,wait)}}
+ else if(r.lost){line.textContent='Попытки закончились. Попробуй ещё раз.'}
+ if(!r.done)b(actions,'Начать заново',()=>{restartMission(r);paint()},'alt');
+ b(actions,'К списку игр',()=>{resetRound();render()},'alt')
+ }
+ paint()
+}
+function playScreen(p){if(round){drawActivity(p);return}title(p,'Игровой зал');wallet(p);b(p,'Городские события и награды',()=>go('events'),'alt');const a=state.activity||{};for(const x of modes){const h=panel(p,'activity-card');el('div',x.icon+' / ГОРОДСКАЯ МИССИЯ',h,'eyebrow accent');el('h3',x.title,h);el('p',x.desc,h);const price=x.id==='delivery'?(state.assets.includes('bike')?70:40):35;const bt=b(h,'Начать · +'+money(price),()=>startActivity(x.id));bt.disabled=(x.id==='delivery'?a.deliveries:a.puzzles)>=30;}arcadeCard(p);activitySummary(p);el('p','Награды за первые 30 доставок и 30 мини-игр в сутки. Новый день начинается по Москве. Игровая валюта не имеет реальной стоимости.',p,'note');}
 
 let arcadeClose=null;
 function arcadeCard(p){const a=panel(p,'arcade-banner');el('div','НОЧНАЯ ГОНКА',a,'eyebrow accent');el('h3','NIGHT RACER',a);art(a,4);el('p','Обгоняй соперников и включай нитро на прямой.',a);b(a,'▶  ИГРАТЬ БЕСПЛАТНО',openArcade);}
 function openArcade(){if(arcadeClose)return;const W=360,H=620,roadL=58,roadR=302,carY=505;const shell=el('section',undefined,document.body,'arcade-shell');shell.setAttribute('role','dialog');shell.setAttribute('aria-label','Night Racer');const top=el('div',undefined,shell,'arcade-top');el('strong','NIGHT RACER',top);const exit=b(top,'✕ Выйти',()=>close(),'alt');const stage=el('div',undefined,shell,'arcade-stage');const cv=el('canvas',undefined,stage);cv.width=W*2;cv.height=H*2;cv.setAttribute('aria-label','Игровая трасса');const ctx=cv.getContext('2d');if(!ctx){shell.remove();msg('Canvas недоступен');return}ctx.scale(2,2);
 const controls=el('div',undefined,shell,'arcade-controls');const left=b(controls,'◀',()=>{},'alt'),boost=b(controls,'⚡ НИТРО',()=>{},'boost'),right=b(controls,'▶',()=>{},'alt');el('div','Веди пальцем по трассе или используй стрелки. Нитро — удерживай.',shell,'arcade-caption');
-let raf=0,last=0,mode='menu',x=180,target=180,traffic=[],particles=[],distance=0,elapsed=0,score=0,passed=0,health=3,nitro=100,spawn=.7,flash=0,inv=0,shake=0,roadOffset=0,heading=0,drag=false,held={left:false,right:false,boost:false},best=0,modal=null;
+let raf=0,last=0,mode='menu',x=180,target=180,traffic=[],particles=[],distance=0,elapsed=0,score=0,passed=0,health=3,nitro=100,safeLane=1,edgeHistory=[],wave=0,spawn=.7,flash=0,inv=0,shake=0,roadOffset=0,heading=0,drag=false,held={left:false,right:false,boost:false},best=0,modal=null;
 try{best=Number(localStorage.getItem('livecity_arcade_best')||0)||0}catch{}
 const oldOverflow=document.body.style.overflow;document.body.style.overflow='hidden';try{tg?.disableVerticalSwipes?.()}catch{}
 function close(){cancelAnimationFrame(raf);document.removeEventListener('keydown',down);document.removeEventListener('keyup',up);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('blur',blur);shell.remove();document.body.style.overflow=oldOverflow;try{tg?.enableVerticalSwipes?.()}catch{}arcadeClose=null}
 arcadeClose=close;
 function blur(){held={left:false,right:false,boost:false};drag=false;if(mode==='run')pause()}
 function visibility(){if(document.hidden)blur()}
-function down(e){const key=e.key.toLowerCase();if(['arrowleft','arrowright',' ','a','d','shift','escape','p'].includes(key)){e.preventDefault();if(key==='arrowleft'||key==='a')held.left=true;if(key==='arrowright'||key==='d')held.right=true;if(key===' '||key==='shift')held.boost=true;if((key==='escape'||key==='p')&&!e.repeat){if(mode==='run')pause();else if(mode==='pause')resume()}}}
+function down(e){const key=e.key.toLowerCase();if(['arrowleft','arrowright',' ','a','d','shift','escape','p'].includes(key)){e.preventDefault();if(!e.repeat&&['arrowleft','a','arrowright','d'].includes(key))target=98+82*Math.max(0,Math.min(2,Math.round((x-98)/82)+(['a','arrowleft'].includes(key)?-1:1)));if(key==='arrowleft'||key==='a')held.left=true;if(key==='arrowright'||key==='d')held.right=true;if(key===' '||key==='shift')held.boost=true;if((key==='escape'||key==='p')&&!e.repeat){if(mode==='run')pause();else if(mode==='pause')resume()}}}
 function up(e){const key=e.key.toLowerCase();if(key==='arrowleft'||key==='a')held.left=false;if(key==='arrowright'||key==='d')held.right=false;if(key===' '||key==='shift')held.boost=false}
 document.addEventListener('keydown',down);document.addEventListener('keyup',up);document.addEventListener('visibilitychange',visibility);window.addEventListener('blur',blur);
-function bind(btn,key){btn.addEventListener('pointerdown',e=>{e.preventDefault();held[key]=true;try{btn.setPointerCapture(e.pointerId)}catch{}});for(const type of ['pointerup','pointercancel','lostpointercapture'])btn.addEventListener(type,()=>held[key]=false)}
+function bind(btn,key){btn.addEventListener('pointerdown',e=>{e.preventDefault();if(key!=="boost")target=98+82*Math.max(0,Math.min(2,Math.round((x-98)/82)+(key==="left"?-1:1)));held[key]=true;try{btn.setPointerCapture(e.pointerId)}catch{}});for(const type of ['pointerup','pointercancel','lostpointercapture'])btn.addEventListener(type,()=>held[key]=false)}
 bind(left,'left');bind(right,'right');bind(boost,'boost');
-function point(e){const r=cv.getBoundingClientRect(),scale=Math.min(r.width/W,r.height/H);target=Math.max(roadL+19,Math.min(roadR-19,(e.clientX-r.left-(r.width-W*scale)/2)/scale))}
+function point(e){const r=cv.getBoundingClientRect(),scale=Math.min(r.width/W,r.height/H);target=98+82*Math.max(0,Math.min(2,Math.round(((e.clientX-r.left-(r.width-W*scale)/2)/scale-98)/82)))}
 cv.addEventListener('pointerdown',e=>{if(mode!=='run')return;drag=true;point(e);try{cv.setPointerCapture(e.pointerId)}catch{}});
 cv.addEventListener('pointermove',e=>{if(drag&&mode==='run')point(e)});for(const event of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(event,()=>drag=false);
 function overlay(title,description,label,fn){modal?.remove();modal=el('div',undefined,stage,'arcade-modal');el('div','LIVE CITY / ARCADE',modal,'eyebrow');el('h2',title,modal);el('p',description,modal);b(modal,label,fn);b(modal,'Выйти в город',close,'alt')}
-function start(){modal?.remove();modal=null;x=target=180;traffic=[];particles=[];distance=elapsed=score=passed=0;health=3;nitro=100;spawn=.9;flash=inv=shake=roadOffset=heading=0;held={left:false,right:false,boost:false};drag=false;last=performance.now();mode='run';effectTone()}
+function start(){modal?.remove();modal=null;x=target=180;traffic=[];particles=[];distance=elapsed=score=passed=0;health=3;nitro=100;safeLane=1;edgeHistory=[];wave=0;spawn=0;flash=inv=shake=roadOffset=heading=0;held={left:false,right:false,boost:false};drag=false;last=performance.now();mode='run';effectTone()}
 function pause(){mode='pause';held={left:false,right:false,boost:false};overlay('ПАУЗА','Продолжай заезд, когда будешь готов.','Продолжить',resume)}
 function resume(){modal?.remove();modal=null;last=performance.now();mode='run'}
-function end(){mode='end';held={left:false,right:false,boost:false};drag=false;if(score>best){best=score;try{localStorage.setItem('livecity_arcade_best',String(best))}catch{}}overlay('ФИНИШ','Очки: '+score+' · Обгоны: '+passed+' · Рекорд: '+best,'Ещё заезд',start)}
+function end(){mode='end';held={left:false,right:false,boost:false};drag=false;if(score>best){best=score;try{localStorage.setItem('livecity_arcade_best',String(best))}catch{}}overlay(health<=0?'АВАРИЯ':'ФИНИШ','Очки: '+score+' · Обгоны: '+passed+' · Рекорд: '+best,'Ещё заезд',start)}
 function rand(a,b){return a+Math.random()*(b-a)}
 function rect(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();if(typeof ctx.roundRect==='function')ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h);ctx.fill()}
 function car(cx,cy,w,h,color,angle=0,player=false){
@@ -131,9 +215,21 @@ rect(-9,-2,18,15,4,color);rect(-10,14,20,3,1,'#2c4660');
 for(const d of [-1,1]){rect(d*17-2,-7,4,3,1,color);rect(d*11-4,-27,8,3,1,'#efffff');rect(d*10-5,25,10,3,1,'#ff334d');rect(d*7-1,-23,2,6,1,'#10213b66')}
 if(player){rect(-16,21,32,3,1,'#09162d');rect(-3,-29,6,14,1,'#152033');rect(-3,-2,6,15,1,'#152033')}
 ctx.restore()}
-function spawnTraffic(){const lanes=[98,180,262];const free=lanes.filter(l=>!traffic.some(t=>Math.abs(t.x-l)<35&&t.y<100));if(!free.length)return;const lane=free[Math.floor(Math.random()*free.length)];traffic.push({x:lane,y:-65,speed:rand(65,145),color:['#ee6d7f','#859bfa','#e8af61','#77c3c0','#b18bea'][Math.floor(Math.random()*5)],hit:false})}
+function spawnTraffic(){
+const previous=safeLane;
+safeLane=previous===1?(Math.random()<.5?0:2):(wave>3&&Math.random()<.35?2-previous:1);
+
+if(previous===1&&edgeHistory.length>=2&&edgeHistory.at(-1)===edgeHistory.at(-2))safeLane=2-edgeHistory.at(-1);
+if(safeLane!==1)edgeHistory.push(safeLane);
+const palette=['#ee6d7f','#859bfa','#e8af61','#77c3c0','#b18bea'];
+for(let i=0;i<3;i++){
+ if(i===safeLane)continue;
+ traffic.push({x:98+82*i,y:-45,color:palette[Math.floor(Math.random()*palette.length)],hit:false});
+}
+wave++;
+}
 function burst(px,py){for(let i=0;i<18;i++)particles.push({x:px,y:py,vx:rand(-120,120),vy:rand(-160,100),life:rand(.2,.6)})}
-function update(dt){elapsed+=dt;const boosting=held.boost&&nitro>1;nitro=Math.max(0,Math.min(100,nitro+(boosting?-32:11)*dt));const speed=205+Math.min(160,elapsed*3.4)+(boosting?120:0);distance+=speed*dt*.065;roadOffset=(roadOffset+speed*dt)%120;if(held.left||held.right)target+=((held.right?1:0)-(held.left?1:0))*250*dt;target=Math.max(roadL+19,Math.min(roadR-19,target));const old=x;x+=(target-x)*Math.min(1,dt*11);heading+=(Math.max(-.22,Math.min(.22,(x-old)*.045))-heading)*Math.min(1,dt*9);spawn-=dt;if(spawn<=0){spawnTraffic();spawn=Math.max(.5,1.05-elapsed*.009)*rand(.8,1.25)}inv=Math.max(0,inv-dt);flash=Math.max(0,flash-dt);shake=Math.max(0,shake-dt);for(const t of traffic){t.y+=(speed-t.speed)*dt;if(!t.hit&&inv<=0&&Math.abs(t.x-x)<31&&Math.abs(t.y-carY)<48){t.hit=true;health--;inv=1.35;flash=.2;shake=.25;burst(x,carY);try{tg?.HapticFeedback?.notificationOccurred('error')}catch{}if(health<=0){score=Math.floor(distance)+passed*40;end();return}}}traffic=traffic.filter(t=>{if(t.y>H+55){if(!t.hit)passed++;return false}return true});for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt}particles=particles.filter(p=>p.life>0);score=Math.floor(distance)+passed*40;if(elapsed>=90)end()}
+function update(dt){elapsed+=dt;const boosting=held.boost&&nitro>1;nitro=Math.max(0,Math.min(100,nitro+(boosting?-32:11)*dt));const speed=188+Math.min(132,elapsed*2.35)+(boosting?75:0);distance+=speed*dt*.065;roadOffset=(roadOffset+speed*dt)%120;if(!drag&&(held.left||held.right))target+=((held.right?1:0)-(held.left?1:0))*250*dt;if(!drag&&!held.left&&!held.right)target=98+82*Math.round((target-98)/82);target=Math.max(98,Math.min(262,target));const old=x;x+=(target-x)*Math.min(1,dt*11);heading+=(Math.max(-.22,Math.min(.22,(x-old)*.045))-heading)*Math.min(1,dt*9);spawn-=speed*dt;if(spawn<=0){spawnTraffic();spawn+=(safeLane===1?Math.max(326,405-wave*4):455)+rand(0,36)}inv=Math.max(0,inv-dt);flash=Math.max(0,flash-dt);shake=Math.max(0,shake-dt);for(const t of traffic){t.y+=speed*dt;if(!t.hit&&inv<=0&&Math.abs(t.x-x)<33&&Math.abs(t.y-carY)<52){t.hit=true;health--;inv=.68;flash=.2;shake=.25;burst(x,carY);try{tg?.HapticFeedback?.notificationOccurred('error')}catch{}if(health<=0){score=Math.floor(distance)+passed*40;end();return}}}traffic=traffic.filter(t=>{if(t.y>H+55){if(!t.hit)passed++;return false}return true});for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt}particles=particles.filter(p=>p.life>0);score=Math.floor(distance)+passed*40;if(elapsed>=90)end()}
 function draw(){ctx.clearRect(0,0,W,H);ctx.save();if(shake>0)ctx.translate(rand(-3,3),rand(-3,3));ctx.fillStyle='#0a1626';ctx.fillRect(0,0,W,H);
 const asphalt=ctx.createLinearGradient(58,0,302,0);
 ['#37485b','#1e2939','#283748','#1e2939','#37485b'].forEach((c,i)=>asphalt.addColorStop(i/4,c));ctx.fillStyle=asphalt;ctx.fillRect(roadL,0,roadR-roadL,H);
@@ -145,14 +241,14 @@ const lx=side?309:51;const halo=ctx.createRadialGradient(lx,yy,1,lx,yy,75);halo.
 for(let j=0;j<46;j++){ctx.fillStyle='#c9e6ff10';ctx.fillRect(62+j*137%235,yy+j*53%120,1,1+j%6)}}
 ctx.fillStyle='#adc9df';ctx.fillRect(roadL,0,2,H);ctx.fillRect(roadR-2,0,2,H);for(let y=-120;y<H+120;y+=30){const yy=y+roadOffset;ctx.fillStyle=(Math.floor(y/30)%2===0)?'#e5e9f4':'#e96379';ctx.fillRect(roadL-5,yy,5,15);ctx.fillRect(roadR,yy,5,15)}ctx.strokeStyle='#a4adc060';ctx.lineWidth=2;ctx.setLineDash([17,15]);ctx.lineDashOffset=-roadOffset;for(const xx of [139,221]){ctx.beginPath();ctx.moveTo(xx,0);ctx.lineTo(xx,H);ctx.stroke()}ctx.setLineDash([]);for(const t of traffic)car(t.x,t.y,31,53,t.color,0,false);if(inv===0||Math.floor(inv*12)%2===0)car(x,carY,35,58,'#ffc251',heading,true);if(held.boost&&nitro>0&&mode==='run'){ctx.fillStyle='#b795ffb0';ctx.beginPath();ctx.moveTo(x-9,carY+27);ctx.lineTo(x,carY+61+rand(0,16));ctx.lineTo(x+9,carY+27);ctx.fill()}for(const p of particles){ctx.fillStyle='#ffd786';ctx.fillRect(p.x,p.y,3,3)}ctx.restore();if(flash>0){ctx.fillStyle='#ff496b35';ctx.fillRect(0,0,W,H)}rect(8,8,344,75,12,'#080e1de8');ctx.font='bold 11px system-ui';ctx.fillStyle='#a4b3ce';ctx.fillText('ОЧКИ',20,25);ctx.fillText('ОБГОНЫ',150,25);ctx.fillText('ВРЕМЯ',268,25);ctx.font='bold 24px system-ui';ctx.fillStyle='#ffd185';ctx.fillText(String(score),20,50);ctx.fillStyle='#fff';ctx.fillText(String(passed),150,50);ctx.fillText(String(Math.max(0,Math.ceil(90-elapsed))),268,50);for(let i=0;i<3;i++)rect(20+i*15,60,11,8,2,i<health?'#ff7189':'#394358');rect(94,60,245,8,4,'#303a50');rect(94,60,245*nitro/100,8,4,'#b59aff');ctx.fillStyle='#a4b3ce';ctx.font='bold 10px system-ui';ctx.fillText('NITRO',94,79)}
 function frame(now){const dt=Math.min(.045,(now-last)/1000||0);last=now;if(mode==='run')update(dt);draw();raf=requestAnimationFrame(frame)}
-overlay('NIGHT RACER','90 секунд на закрытой трассе. Обгоняй машины, не разбей свою. Рекорд на этом устройстве: '+best+'. Тренировка бесплатная.','Старт заезда',start);last=performance.now();raf=requestAnimationFrame(frame)}
+overlay('NIGHT RACER','90 секунд в потоке. Ищи свободную полосу. Веди пальцем или удерживай стрелки. Три удара — конец заезда. Рекорд на этом устройстве: '+best+'. Тренировка бесплатная.','Старт заезда',start);last=performance.now();raf=requestAnimationFrame(frame)}
 
 const notes={respect:'Уважаю тебя! 🤝',humor:'У тебя классное чувство юмора 😄',style:'У тебя отличный стиль 🔥',friend:'Рад, что мы знакомы 💚'};
 function el(tag,txt,parent,cls){const x=document.createElement(tag);if(txt!==undefined)x.textContent=txt;if(cls)x.className=cls;if(parent)parent.append(x);return x}
 function b(parent,txt,fn,cls=''){const x=el('button',txt,parent,cls);x.onclick=fn;return x}
 function panel(p,cls=''){return el('section',undefined,p,'panel '+cls)}
 function msg(txt){clearTimeout(noticeTimer);$('status').textContent=txt;$('status').classList.toggle('hide',!txt);if(txt)noticeTimer=setTimeout(()=>{$('status').classList.add('hide')},7000)}
-async function call(action,extra={}){if(busy){msg('Предыдущее действие ещё выполняется.');return;}if(!tg?.initData){msg('Открой игру через Telegram');return}busy=true;msg('Подключаемся…');try{const r=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:tg.initData,action,...extra}),signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(15000):undefined});const j=await r.json();if(!r.ok||j.error){if(r.status===401||r.status===403){$('gate').classList.remove('hide');$('app').classList.add('hide');$('nav').classList.add('hide')}msg(j.error||'Ошибка сервера');return}const old=state;state={...state,...j};if(action==='play_start'&&j.activity?.code){round={kind:j.activity.kind,code:j.activity.code,answer:'',phase:j.activity.kind==='memory'?'show':'input'};if(round.phase==='show')roundTimer=setTimeout(()=>{if(round){round.phase='input';render()}},2600)}if(action==='play_finish')resetRound();feedback(j,old,action);if(j.metric)rankMetric=j.metric;if((action==='city_state'||action==='biz_state'||action==='auto_state')&&state.destination&&tab==='home')tab='social';$('gate').classList.add('hide');$('app').classList.remove('hide');$('nav').classList.remove('hide');render();msg(({v3_daily:'Подарок получен! +100 ₵',v3_event:'Событие выполнено! +150 ₵',v3_report:'Сообщение отправлено разработчику.',play_finish:'Задание выполнено! +'+money(j.playReward||0),play_bonus:'Ежедневный бонус получен!',auto_buy:'Автомобиль в гараже!',auto_tune:'Тюнинг установлен!',auto_profile:'Профиль сохранён!',auto_race:j.raceResult?(j.raceResult.win?'Заезд пройден! +':'Тренировка завершена. +')+money(j.raceResult.reward):'Заезд завершён',biz_buy:'Бизнес открыт!',biz_collect:'Доход получен!',biz_upgrade:'Бизнес улучшен!',city_job:'Смена завершена. Деньги начислены!',city_buy:'Покупка в коллекции!',city_send:'Комплимент отправлен!',city_report:'Жалоба сохранена, отправитель заблокирован.',city_block:'Отправитель заблокирован.',city_hide:'Сообщение скрыто.'})[action]||'');}catch{msg('Не удалось подключиться. Попробуй ещё раз.')}finally{busy=false;if(state)render();if(state&&tab==="home"&&(action==="auto_state"||action==="biz_state"))call("v3_state")}}
+async function call(action,extra={}){if(busy){msg('Предыдущее действие ещё выполняется.');return;}if(!tg?.initData){msg('Открой игру через Telegram');return}busy=true;msg('Подключаемся…');try{const r=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:tg.initData,action,...extra}),signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(15000):undefined});const j=await r.json();if(!r.ok||j.error){if(r.status===401||r.status===403){$('gate').classList.remove('hide');$('app').classList.add('hide');$('nav').classList.add('hide')}msg(j.error||'Ошибка сервера');return}const old=state;state={...state,...j};if(action==='play_start'&&j.activity?.code){round=mission(j.activity.kind,j.activity.code);window.scrollTo(0,0)}if(action==='play_finish')resetRound();feedback(j,old,action);if(j.metric)rankMetric=j.metric;if((action==='city_state'||action==='biz_state'||action==='auto_state')&&state.destination&&tab==='home')tab='social';$('gate').classList.add('hide');$('app').classList.remove('hide');$('nav').classList.remove('hide');render();msg(({v3_daily:'Подарок получен! +100 ₵',v3_event:'Событие выполнено! +150 ₵',v3_report:'Сообщение отправлено разработчику.',play_finish:'Задание выполнено! +'+money(j.playReward||0),play_bonus:'Ежедневный бонус получен!',auto_buy:'Автомобиль в гараже!',auto_tune:'Тюнинг установлен!',auto_profile:'Профиль сохранён!',auto_race:j.raceResult?(j.raceResult.win?'Заезд пройден! +':'Тренировка завершена. +')+money(j.raceResult.reward):'Заезд завершён',biz_buy:'Бизнес открыт!',biz_collect:'Доход получен!',biz_upgrade:'Бизнес улучшен!',city_job:'Смена завершена. Деньги начислены!',city_buy:'Покупка в коллекции!',city_send:'Комплимент отправлен!',city_report:'Жалоба сохранена, отправитель заблокирован.',city_block:'Отправитель заблокирован.',city_hide:'Сообщение скрыто.'})[action]||'');}catch{msg('Не удалось подключиться. Попробуй ещё раз.')}finally{busy=false;if(state)render();if(state&&tab==="home"&&(action==="auto_state"||action==="biz_state"))call("v3_state")}}
 function go(t){if(busy){msg('Дождись завершения текущего действия.');return;}if(t!=='play')resetRound();tab=t;render();window.scrollTo(0,0);if(t==='business'||t==='home')call('biz_state');if(t==='play')call('play_state');if(t==='events')call('v3_state');if(t==='rank'||t==='shop')call('auto_state',{metric:rankMetric})}
 function title(p,s){el('h2',s,p)}
 function goals(p){const a=panel(p,'green');el('div','ТВОЙ ПУТЬ / ПРОГРЕСС',a,'eyebrow accent');const list=[{name:'Первый транспорт',done:(state.assets||[]).includes('bike'),cost:600,tab:'shop'},{name:'Свой бизнес',done:(state.businesses||[]).length>0,cost:900,tab:'business'},{name:'Первая машина',done:(state.cars||[]).length>0,cost:1100,tab:'shop'},{name:'Уровень 10',done:state.xp>=900,tab:'play'}];const n=list.filter(x=>x.done).length;el('h3',n===list.length?'Легенда города!':'От новичка до легенды · '+n+'/'+list.length,a);progressBar(a,n,list.length);for(const g of list){const row=el('div',undefined,a,'row');el('strong',(g.done?'✓ ':'○ ')+g.name,row);el('small',g.done?'Готово':g.cost?money(g.cost):'900 XP',row)}const next=list.find(x=>!x.done);if(next)b(a,'Следующая цель →',()=>go(next.tab));}function cup(p,full){
