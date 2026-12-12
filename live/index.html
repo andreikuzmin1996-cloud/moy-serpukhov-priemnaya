@@ -45,7 +45,7 @@ button.spot.alt{position:absolute;transform:translate(-50%,-50%);padding:0;width
 .quest .field .alt.back{background:radial-gradient(ellipse at top,#325681,#152b4c);color:#85bdec}.quest .field .alt.turned{background:#ffd28a;color:#14243a;animation:flipCard .18s ease-out}.quest .field .alt.matched{color:#84eed5;background:#134348}.field .glyph{margin:auto;width:52%;height:auto}.field .glyph svg{display:block}
 .trackbar{height:92px;margin:24px 6px;position:relative;background:repeating-linear-gradient(90deg,#0b172b 0 9%,#1d334d 9% 10%);border-radius:14px}.zone,.needle{position:absolute;height:100%;border-radius:9px}.zone{background:#23b9a2;box-shadow:0 0 20px #25fede44}.needle{width:5px;top:-8%;height:116%;background:#fff;box-shadow:0 0 12px #fff;transform:translateX(-50%)}.signal button{min-height:60px}.quest .hint{color:#ffd58b;font-size:14px}.hint:empty{margin:0}.quest button{touch-action:manipulation}
 @keyframes flipCard{from{transform:rotateY(80deg)}}
-</style><link rel="stylesheet" href="town.css"><link rel="stylesheet" href="atlas.css"><link rel="stylesheet" href="shops.css"></head><body><main><header><div><div class="brand">LIVE<span>CITY</span></div><div class="eyebrow" style="margin-top:6px">СЕРПУХОВ</div></div><div class="row"><button id="sound" class="alt sound-toggle" aria-label="Звуковые эффекты">ЗВУК ВЫКЛ</button><span class="chip">4.0</span></div></header><div id="status" class="status hide" role="status"></div><section id="gate"><div class="hero"><div class="eyebrow accent">НОВЫЙ ГОРОД. НОВАЯ ЖИЗНЬ.</div><h1>Начни<br>с <span class="accent">нуля.</span></h1><p>Заработай на первую тачку, собери коллекцию и создай свою историю.</p></div><div class="panel intro"><h2>Вход в город</h2><p>Эксклюзивно для подписчиков «Мой Серпухов».</p><a class="cta" href="https://t.me/moi_serpuhov">Подписаться</a><button class="alt" id="check">Проверить подписку</button><p class="note">Запускай игру через @serpuhov_live_bot.</p></div></section><section id="app" class="hide"><div id="screen"></div></section><footer>LIVE CITY · Игровые деньги не имеют реальной стоимости.</footer></main><nav id="nav" class="nav hide" aria-label="Навигация"></nav><script>
+.audio-bar{display:grid;grid-template-columns:1fr 1.35fr;gap:4px;width:clamp(146px,43vw,192px)}.audio-bar .sound-toggle{padding:7px 2px;font-size:11px;white-space:nowrap}.audio-bar [aria-pressed=true],.arcade-top [aria-pressed=true]{color:#ffda90;border-color:#ffc66d66}.audio-bar input{grid-column:span 2;width:100%;margin:0;accent-color:#ffd58b;height:20px;padding:0}.arcade-top [data-music]{padding:7px;min-width:36px}.arcade-top strong{font-size:13px}</style><link rel="stylesheet" href="town.css"><link rel="stylesheet" href="atlas.css"><link rel="stylesheet" href="shops.css"></head><body><main><header><div><div class="brand">LIVE<span>CITY</span></div><div class="eyebrow" style="margin-top:6px">СЕРПУХОВ</div></div><div class="row"><div class="audio-bar"><button id="music" data-music class="alt sound-toggle">♫ Вкл</button><button id="sound" class="alt sound-toggle" aria-label="Звуковые эффекты">Эффекты ×</button><input id="volume" type="range" min="0" max="100" step="1" aria-label="Громкость музыки"></div><span class="chip">4.0</span></div></header><div id="status" class="status hide" role="status"></div><section id="gate"><div class="hero"><div class="eyebrow accent">НОВЫЙ ГОРОД. НОВАЯ ЖИЗНЬ.</div><h1>Начни<br>с <span class="accent">нуля.</span></h1><p>Заработай на первую тачку, собери коллекцию и создай свою историю.</p></div><div class="panel intro"><h2>Вход в город</h2><p>Эксклюзивно для подписчиков «Мой Серпухов».</p><a class="cta" href="https://t.me/moi_serpuhov">Подписаться</a><button class="alt" id="check">Проверить подписку</button><p class="note">Запускай игру через @serpuhov_live_bot.</p></div></section><section id="app" class="hide"><div id="screen"></div></section><footer>LIVE CITY · Игровые деньги не имеют реальной стоимости.</footer></main><nav id="nav" class="nav hide" aria-label="Навигация"></nav><script>
 const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();const $=id=>document.getElementById(id);let state=null,tab='home',busy=false,clock=null,noticeTimer=null;const api='https://poerjmdvjiceepeuxdbv.supabase.co/functions/v1/serpuhov-live';
 const money=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₵';
 const jobs=[{id:'courier',icon:'📦',title:'Курьер',desc:'Доставка заказов по городу',value:180,c:'green'},{id:'studio',icon:'🎧',title:'Студия',desc:'Смена на звукозаписи',value:220,c:'purple'},{id:'garage',icon:'🔧',title:'Автосервис',desc:'Ремонт и обслуживание',value:200,c:'blue'}];
@@ -78,9 +78,50 @@ function art(p,index,kind='atlas'){let a=el('div',undefined,p,'rendered '+kind);
 function carArt(p,x){art(p,carModels.findIndex(v=>v.id===x.id))}
 function shortcuts(p,list,cls){const group=el('div',undefined,p,cls);for(const [id,name] of list){const n=b(group,'',()=>go(id),'alt '+(tab===id?'on':''));glyph(n,id);el('div',name,n)}}
 let soundOn=false,audioCtx=null,racing=false;function effectTone(){if(!soundOn)return;try{audioCtx ||= new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='triangle';o.frequency.setValueAtTime(420,audioCtx.currentTime);o.frequency.exponentialRampToValueAtTime(840,audioCtx.currentTime+.15);g.gain.setValueAtTime(.055,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.22);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.23)}catch{}}
-$('sound').onclick=()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'ЗВУК ВКЛ':'ЗВУК ВЫКЛ';effectTone()};
+let musicOn=true,trackName='snow',unlocked=false,pausedMusic=false,activeTrack=null,musicVolume=.27;
+const buffers={},loading=new Set();
+try{musicOn=localStorage.getItem('lcMusic')!=='0';soundOn=localStorage.getItem('lcFX')==='1';musicVolume=Number(localStorage.getItem('lcVolume')||.27)}catch{}
+function musicLabels(){
+ for(const button of document.querySelectorAll('[data-music]')){
+ button.textContent=button.id==='music'?(musicOn?'♫ Вкл':'♫ Выкл'):(musicOn?'♫':'♫ ×');
+ button.setAttribute('aria-pressed',String(musicOn));button.setAttribute('aria-label',musicOn?'Выключить музыку':'Включить музыку')}
+ $('sound').textContent=soundOn?'Эффекты ✓':'Эффекты ×';$('sound').setAttribute('aria-pressed',String(soundOn));
+ $('volume').value=String(Math.round(musicVolume*100));
+}
+function unlockMusic(){
+ if(!musicOn||document.hidden)return;
+ try{audioCtx ||= new (window.AudioContext||window.webkitAudioContext)();
+ if(audioCtx.state!=='running')audioCtx.resume().catch(()=>{});
+ unlocked=true;mixMusic()}catch{musicError(trackName)}
+}
+function musicError(name){loading.delete(name);if(name!==trackName||!musicOn)return;musicOn=false;musicLabels();msg('Музыка не загрузилась. Нажми ♫ ещё раз.')}
+window.liveTrack=async(name,data)=>{
+ try{const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0));
+ buffers[name]=await audioCtx.decodeAudioData(bytes.buffer);loading.delete(name);mixMusic()}catch{musicError(name)}
+};
+function mixMusic(){
+ if(!audioCtx||!unlocked)return;
+ const t=audioCtx.currentTime,desired=musicOn&&!document.hidden&&!pausedMusic?trackName:null;
+ if(desired&&!buffers[desired]&&!loading.has(desired)){
+ loading.add(desired);const script=document.createElement('script');script.src=desired+'.js';script.onerror=()=>{script.remove();musicError(desired)};script.onload=()=>script.remove();document.head.append(script)}
+ if(activeTrack&&activeTrack.name!==desired){
+ const {node,gain}=activeTrack;activeTrack=null;gain.gain.setTargetAtTime(0,t,.08);node.stop(t+.45)}
+ if(!desired||!buffers[desired])return;
+ if(!activeTrack){const node=audioCtx.createBufferSource(),gain=audioCtx.createGain();node.buffer=buffers[desired];node.loop=true;node.loopEnd=Math.min(node.buffer.duration,desired==='snow'?128/3:30);gain.gain.value=0;node.connect(gain);gain.connect(audioCtx.destination);node.start();activeTrack={node,gain,name:desired}}
+ activeTrack.gain.gain.setTargetAtTime(musicVolume,t,.14)
+}
+function sceneMusic(name,paused=false){trackName=name;pausedMusic=paused;mixMusic()}
+function toggleMusic(){musicOn=!musicOn;try{localStorage.setItem('lcMusic',musicOn?'1':'0')}catch{}musicLabels();if(musicOn)unlockMusic();else mixMusic()}
+$('music').onclick=toggleMusic;
+$('volume').oninput=e=>{musicVolume=Number(e.target.value)/100;try{localStorage.setItem('lcVolume',String(musicVolume))}catch{}mixMusic()};
+$('sound').onclick=()=>{soundOn=!soundOn;try{localStorage.setItem('lcFX',soundOn?'1':'0')}catch{}musicLabels();effectTone()};
+musicLabels();
+for(const event of ['pointerdown','touchend','keydown','click'])document.addEventListener(event,e=>{if(!e.target.closest?.('[data-music]')&&(!unlocked||audioCtx?.state!=='running'))unlockMusic()},{capture:true,passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)mixMusic();else if(unlocked)unlockMusic()});
+window.addEventListener('pagehide',()=>{if(audioCtx?.state==='running')audioCtx.suspend().catch(()=>{})});
+window.addEventListener('pageshow',()=>{if(unlocked&&musicOn)unlockMusic()});
 function feedback(j,old,action){if(!old)return;const delta=j.cash-old.cash;const up=Math.floor(j.xp/100)>Math.floor(old.xp/100);if(delta>0||up||['auto_buy','auto_tune','biz_buy','biz_upgrade'].includes(action)){const f=el('div',up?'LEVEL UP!':delta>0?'+'+money(delta):'UPGRADE!',document.body,'gain-fx');setTimeout(()=>f.remove(),1800);effectTone();try{tg?.HapticFeedback?.notificationOccurred('success')}catch{}}}
-function beginRace(x){if(busy||racing)return;racing=true;const o=el('div',undefined,document.body,'race-overlay');o.setAttribute('role','status');el('div','LIVE CITY / CLOSED TRACK',o,'eyebrow');const h=el('h2','3',o);const stage=el('div',undefined,o,'race-stage');el('div',undefined,stage,'race-road');const car=el('div',undefined,stage,'race-car');carArt(car,x);el('p',x.title+' / Тренировочный заезд',o);let count=3;const timer=setInterval(()=>{count--;h.textContent=count>0?String(count):'GO!';effectTone();if(count<=0){clearInterval(timer);setTimeout(async()=>{await call('auto_race',{model:x.id,metric:rankMetric});o.remove();racing=false},1100)}},700)}
+function beginRace(x){if(busy||racing)return;racing=true;sceneMusic('drive');const o=el('div',undefined,document.body,'race-overlay');o.setAttribute('role','status');el('div','LIVE CITY / CLOSED TRACK',o,'eyebrow');const h=el('h2','3',o);const stage=el('div',undefined,o,'race-stage');el('div',undefined,stage,'race-road');const car=el('div',undefined,stage,'race-car');carArt(car,x);el('p',x.title+' / Тренировочный заезд',o);let count=3;const timer=setInterval(()=>{count--;h.textContent=count>0?String(count):'GO!';effectTone();if(count<=0){clearInterval(timer);setTimeout(async()=>{await call('auto_race',{model:x.id,metric:rankMetric});o.remove();sceneMusic('snow');racing=false},1100)}},700)}
 function introSplash(){if(!tg?.initData)return;const s=el('div',undefined,document.body,'splash');const logo=el('div','LIVE',s,'brand');el('span','CITY',logo);el('div','СЕРПУХОВ / ONLINE',s,'eyebrow');el('div',undefined,s,'splash-track');setTimeout(()=>s.remove(),850)}
 function podium(p,rows){if(!rows.length)return;const box=el('div',undefined,p,'podium');for(const x of rows.slice(0,3)){const a=el('div',undefined,box,'step');el('b','#'+x.position,a);el('strong',x.nickname,a);el('small',(['xp','wins'].includes(state.metric)?String(x.score):money(x.score))+(state.metric==='business'?'/ч':''),a)}}
 let round=null,roundTimer=null;
@@ -177,12 +218,12 @@ function playScreen(p){if(round){drawActivity(p);return}title(p,'Игровой 
 
 let arcadeClose=null;
 function arcadeCard(p){const a=panel(p,'arcade-banner');el('div','НОЧНАЯ ГОНКА',a,'eyebrow accent');el('h3','NIGHT RACER',a);art(a,4);el('p','Обгоняй соперников и включай нитро на прямой.',a);b(a,'▶  ИГРАТЬ БЕСПЛАТНО',openArcade);}
-function openArcade(){if(arcadeClose)return;const W=360,H=620,roadL=58,roadR=302,carY=505;const shell=el('section',undefined,document.body,'arcade-shell');shell.setAttribute('role','dialog');shell.setAttribute('aria-label','Night Racer');const top=el('div',undefined,shell,'arcade-top');el('strong','NIGHT RACER',top);const exit=b(top,'✕ Выйти',()=>close(),'alt');const stage=el('div',undefined,shell,'arcade-stage');const cv=el('canvas',undefined,stage);cv.width=W*2;cv.height=H*2;cv.setAttribute('aria-label','Игровая трасса');const ctx=cv.getContext('2d');if(!ctx){shell.remove();msg('Canvas недоступен');return}ctx.scale(2,2);
+function openArcade(){if(arcadeClose)return;const W=360,H=620,roadL=58,roadR=302,carY=505;const shell=el('section',undefined,document.body,'arcade-shell');shell.setAttribute('role','dialog');shell.setAttribute('aria-label','Night Racer');const top=el('div',undefined,shell,'arcade-top');el('strong','NIGHT RACER',top);const song=b(top,'♫',toggleMusic,'alt');song.dataset.music='';musicLabels();const exit=b(top,'✕ Выйти',()=>close(),'alt');const stage=el('div',undefined,shell,'arcade-stage');const cv=el('canvas',undefined,stage);cv.width=W*2;cv.height=H*2;cv.setAttribute('aria-label','Игровая трасса');const ctx=cv.getContext('2d');if(!ctx){shell.remove();msg('Canvas недоступен');return}ctx.scale(2,2);
 const controls=el('div',undefined,shell,'arcade-controls');const left=b(controls,'◀',()=>{},'alt'),boost=b(controls,'⚡ НИТРО',()=>{},'boost'),right=b(controls,'▶',()=>{},'alt');el('div','Веди пальцем по трассе или используй стрелки. Нитро — удерживай.',shell,'arcade-caption');
 let raf=0,last=0,mode='menu',x=180,target=180,traffic=[],particles=[],distance=0,elapsed=0,score=0,passed=0,health=3,nitro=100,safeLane=1,edgeHistory=[],wave=0,spawn=.7,flash=0,inv=0,shake=0,roadOffset=0,heading=0,drag=false,held={left:false,right:false,boost:false},best=0,modal=null;
 try{best=Number(localStorage.getItem('livecity_arcade_best')||0)||0}catch{}
 const oldOverflow=document.body.style.overflow;document.body.style.overflow='hidden';try{tg?.disableVerticalSwipes?.()}catch{}
-function close(){cancelAnimationFrame(raf);document.removeEventListener('keydown',down);document.removeEventListener('keyup',up);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('blur',blur);shell.remove();document.body.style.overflow=oldOverflow;try{tg?.enableVerticalSwipes?.()}catch{}arcadeClose=null}
+function close(){sceneMusic("snow");cancelAnimationFrame(raf);document.removeEventListener('keydown',down);document.removeEventListener('keyup',up);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('blur',blur);shell.remove();document.body.style.overflow=oldOverflow;try{tg?.enableVerticalSwipes?.()}catch{}arcadeClose=null}
 arcadeClose=close;
 function blur(){held={left:false,right:false,boost:false};drag=false;if(mode==='run')pause()}
 function visibility(){if(document.hidden)blur()}
@@ -195,10 +236,10 @@ function point(e){const r=cv.getBoundingClientRect(),scale=Math.min(r.width/W,r.
 cv.addEventListener('pointerdown',e=>{if(mode!=='run')return;drag=true;point(e);try{cv.setPointerCapture(e.pointerId)}catch{}});
 cv.addEventListener('pointermove',e=>{if(drag&&mode==='run')point(e)});for(const event of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(event,()=>drag=false);
 function overlay(title,description,label,fn){modal?.remove();modal=el('div',undefined,stage,'arcade-modal');el('div','LIVE CITY / ARCADE',modal,'eyebrow');el('h2',title,modal);el('p',description,modal);b(modal,label,fn);b(modal,'Выйти в город',close,'alt')}
-function start(){modal?.remove();modal=null;x=target=180;traffic=[];particles=[];distance=elapsed=score=passed=0;health=3;nitro=100;safeLane=1;edgeHistory=[];wave=0;spawn=0;flash=inv=shake=roadOffset=heading=0;held={left:false,right:false,boost:false};drag=false;last=performance.now();mode='run';effectTone()}
-function pause(){mode='pause';held={left:false,right:false,boost:false};overlay('ПАУЗА','Продолжай заезд, когда будешь готов.','Продолжить',resume)}
-function resume(){modal?.remove();modal=null;last=performance.now();mode='run'}
-function end(){mode='end';held={left:false,right:false,boost:false};drag=false;if(score>best){best=score;try{localStorage.setItem('livecity_arcade_best',String(best))}catch{}}overlay(health<=0?'АВАРИЯ':'ФИНИШ','Очки: '+score+' · Обгоны: '+passed+' · Рекорд: '+best,'Ещё заезд',start)}
+function start(){modal?.remove();modal=null;x=target=180;traffic=[];particles=[];distance=elapsed=score=passed=0;health=3;nitro=100;safeLane=1;edgeHistory=[];wave=0;spawn=0;flash=inv=shake=roadOffset=heading=0;held={left:false,right:false,boost:false};drag=false;last=performance.now();mode='run';sceneMusic('drive');effectTone()}
+function pause(){mode='pause';sceneMusic('drive',true);held={left:false,right:false,boost:false};overlay('ПАУЗА','Продолжай заезд, когда будешь готов.','Продолжить',resume)}
+function resume(){modal?.remove();modal=null;last=performance.now();mode='run';sceneMusic('drive')}
+function end(){mode='end';sceneMusic('snow');held={left:false,right:false,boost:false};drag=false;if(score>best){best=score;try{localStorage.setItem('livecity_arcade_best',String(best))}catch{}}overlay(health<=0?'АВАРИЯ':'ФИНИШ','Очки: '+score+' · Обгоны: '+passed+' · Рекорд: '+best,'Ещё заезд',start)}
 function rand(a,b){return a+Math.random()*(b-a)}
 function rect(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();if(typeof ctx.roundRect==='function')ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h);ctx.fill()}
 function car(cx,cy,w,h,color,angle=0,player=false){
