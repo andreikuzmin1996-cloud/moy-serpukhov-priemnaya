@@ -307,7 +307,47 @@ b(a,'Заработать очки',()=>go('play'));
 const c=panel(p);el('h3','Личный зачёт кубка',c);el('p','Три лучших игрока среди выбравших район получат 1 000, 600 и 300 игровых ₵. При равенстве очков первым идёт меньший ID. Забери приз на следующей неделе.',c);
 (v.boards.cup||[]).forEach((x,i)=>el('p',(i+1)+'. '+(x.nickname||'Игрок')+' · '+x.team+' · '+x.score+' оч.',c));
 b(c,'Напомнить в Google Календаре',()=>{const d=new Date(v.day+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+1);const day=d.toISOString().slice(0,10).replaceAll('-','');tg.openLink('https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('LIVE CITY · Забрать подарок и сыграть за район')+'&dates='+day+'T160000Z/'+day+'T161500Z&recur=RRULE%3AFREQ%3DDAILY%3BCOUNT%3D7')},'alt');el('p','7 дней в 19:00 МСК · нужно сохранить событие',c,'note')}
-function v3Screen(p){cup(p,true);title(p,'Городские события');wallet(p);const v=state.v3;if(!v){b(p,'Загрузить события',()=>call('v3_state'));return}const daily=panel(p,'green');el('h3','🎁 Ежедневный подарок',daily);el('p','Заходи каждый день и получай 100 ₵.',daily);b(daily,v.dailyClaimed?'Получено ✓':'Забрать 100 ₵',()=>call('v3_daily')).disabled=v.dailyClaimed;const event=panel(p,'purple');const names=['Воскресный марафон','Утро на Ворошилова','Курьерский вызов','День на Советской','Городской движ','Вечер у Корстона','Выходные в Питомнике'];el('h3',names[new Date(v.day+'T12:00:00Z').getUTCDay()],event);el('p','Выполни доставки или мини-игры: '+v.eventProgress+'/'+v.eventGoal,event);progressBar(event,v.eventProgress,v.eventGoal);b(event,v.eventClaimed?'Награда получена ✓':'Забрать 150 ₵',()=>call('v3_event')).disabled=v.eventClaimed||v.eventProgress<v.eventGoal;b(event,'К заданиям',()=>go('play'),'alt');title(p,'Турниры города');for(const [key,name] of [['daily','Сегодня'],['weekly','На этой неделе']]){const a=panel(p);el('h3',name,a);const rows=v.boards?.[key]||[];if(!rows.length)el('p','Пока нет участников',a);rows.forEach((x,i)=>{const row=el('div',undefined,a,'row');el('strong','#'+(i+1)+' '+x.nickname,row);el('span',x.score+' оч.',row,'tag')});}b(p,'Участвовать в рейтинге',()=>go('rank'),'alt');title(p,'Достижения');const a=panel(p);for(const [key,name] of [['bike','🚲 На колёсах'],['business','☕ Предприниматель'],['car','🏎 Автолюбитель'],['level10','⭐ Легенда города'],['loft','🏙 Владелец лофта']])el('p',(v.achievements?.[key]?'✓ ':'🔒 ')+name,a);title(p,'Помощь');const f=panel(p);el('p','Нашёл ошибку? Напиши, что произошло и в каком разделе.',f);const t=el('textarea',undefined,f);t.maxLength=1000;t.rows=4;t.placeholder='Опиши ошибку';t.style.cssText='width:100%;padding:12px;background:#171820;color:white;border:1px solid #555;border-radius:12px';b(f,'Отправить разработчику',()=>{if(t.value.trim().length<5){msg('Добавь подробности');return}call('v3_report',{message:t.value})});b(p,'Обновить события',()=>call('v3_state'),'alt')}
+let maxInfo=null,maxLoading=false,maxErr='';
+async function maxRequest(action){
+ if(maxLoading)return;
+ maxLoading=true;maxErr='';refreshMax();
+ try{
+ const r=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:tg.initData,action}),signal:AbortSignal.timeout(20000)});
+ const j=await r.json();
+ if(!r.ok||!j.status)throw Error();
+ maxInfo=j;
+ if(Number.isFinite(j.cash)&&state){state.cash=j.cash;msg('+5 000 ₵ за подписку на MAX!')}
+ if(['home','events'].includes(tab)&&j.status==='paid'&&!busy)await call('city_state');
+ }catch{maxErr='Не удалось проверить подписку. Попробуй ещё раз.'}
+ finally{maxLoading=false;refreshMax()}
+}
+function refreshMax(){const a=$('maxReward');if(a)drawMax(a)}
+function maxCard(p){
+ const a=panel(p,'purple');a.id='maxReward';drawMax(a);
+ if(!maxInfo&&!maxLoading&&!maxErr)maxRequest('max_start')
+}
+function drawMax(a){
+ a.replaceChildren();
+ const s=maxInfo?.status;
+ const open=url=>tg.openLink(url);
+ el('h3',s==='paid'?'✓ MAX · 5 000 ₵ получены':s==='removed'?'MAX · бонус списан':'🎁 +5 000 ₵ за подписку в MAX',a);
+ if(s==='paid'||s==='removed'){
+ el('p',s==='paid'?'Сохраняй подписку на «Мой Серпухов». При отписке спишем 5 000 ₵, даже если баланс уйдёт в минус.':'После отписки списано 5 000 ₵. Повторно получить бонус нельзя.',a);return
+ }
+ el('p','Один раз за подписку на «Мой Серпухов». Проверяем каждые 6 часов. При отписке спишем 5 000 ₵, даже в минус. Повторной награды нет.',a);
+ if(maxLoading){el('p','Проверяем…',a);return}
+ if(maxErr)el('p',maxErr,a);
+ if(s==='used')el('p','За этот аккаунт MAX награда уже получена.',a);
+ if(s==='missing')el('p','Подписка пока не найдена. Проверь канал и нажми ещё раз.',a);
+ if(s==='ready'&&maxInfo.ticket){
+ el('p','Открой бота в MAX, нажми «Начать», подпишись и вернись сюда. Ссылка действует 15 минут. Не пересылай её.',a);
+ b(a,'1. Подключить MAX',()=>open('https://max.ru/se14862144_bot?start=city_'+maxInfo.ticket))
+ }
+ if(['linked','missing'].includes(s))b(a,'Открыть канал MAX',()=>open('https://max.ru/moi_serpuhov'));
+ if(['ready','linked','missing'].includes(s))b(a,'Проверить подписку',()=>maxRequest('max_check'),'alt');
+ b(a,s==='ready'?'Обновить ссылку':s?'Подключить другой аккаунт':'Повторить',()=>maxRequest(s?'max_reset':'max_start'),'alt')
+}
+function v3Screen(p){cup(p,true);title(p,'Городские события');wallet(p);maxCard(p);const v=state.v3;if(!v){b(p,'Загрузить события',()=>call('v3_state'));return}const daily=panel(p,'green');el('h3','🎁 Ежедневный подарок',daily);el('p','Заходи каждый день и получай 100 ₵.',daily);b(daily,v.dailyClaimed?'Получено ✓':'Забрать 100 ₵',()=>call('v3_daily')).disabled=v.dailyClaimed;const event=panel(p,'purple');const names=['Воскресный марафон','Утро на Ворошилова','Курьерский вызов','День на Советской','Городской движ','Вечер у Корстона','Выходные в Питомнике'];el('h3',names[new Date(v.day+'T12:00:00Z').getUTCDay()],event);el('p','Выполни доставки или мини-игры: '+v.eventProgress+'/'+v.eventGoal,event);progressBar(event,v.eventProgress,v.eventGoal);b(event,v.eventClaimed?'Награда получена ✓':'Забрать 150 ₵',()=>call('v3_event')).disabled=v.eventClaimed||v.eventProgress<v.eventGoal;b(event,'К заданиям',()=>go('play'),'alt');title(p,'Турниры города');for(const [key,name] of [['daily','Сегодня'],['weekly','На этой неделе']]){const a=panel(p);el('h3',name,a);const rows=v.boards?.[key]||[];if(!rows.length)el('p','Пока нет участников',a);rows.forEach((x,i)=>{const row=el('div',undefined,a,'row');el('strong','#'+(i+1)+' '+x.nickname,row);el('span',x.score+' оч.',row,'tag')});}b(p,'Участвовать в рейтинге',()=>go('rank'),'alt');title(p,'Достижения');const a=panel(p);for(const [key,name] of [['bike','🚲 На колёсах'],['business','☕ Предприниматель'],['car','🏎 Автолюбитель'],['level10','⭐ Легенда города'],['loft','🏙 Владелец лофта']])el('p',(v.achievements?.[key]?'✓ ':'🔒 ')+name,a);title(p,'Помощь');const f=panel(p);el('p','Нашёл ошибку? Напиши, что произошло и в каком разделе.',f);const t=el('textarea',undefined,f);t.maxLength=1000;t.rows=4;t.placeholder='Опиши ошибку';t.style.cssText='width:100%;padding:12px;background:#171820;color:white;border:1px solid #555;border-radius:12px';b(f,'Отправить разработчику',()=>{if(t.value.trim().length<5){msg('Добавь подробности');return}call('v3_report',{message:t.value})});b(p,'Обновить события',()=>call('v3_state'),'alt')}
 function wallet(p){const w=el('div',undefined,p,'wallet');const a=panel(w);el('div','БАЛАНС',a,'eyebrow');el('div',money(state.cash),a,'amount accent');const q=panel(w);el('div','УРОВЕНЬ '+(1+Math.floor(state.xp/100)),q,'eyebrow');el('div',state.xp+' XP',q,'amount');const m=el('div',undefined,q,'meter');el('i',undefined,m).style.width=(state.xp%100)+'%'}
 function remaining(){return Math.max(0,Math.ceil((Date.parse(state.nextJob||'')-Date.now())/1000)||0)}
 function tileArt(p,x){if(['rink','cocoa'].includes(x.id))art(p,x.id==='rink'?7:6);else art(p,['coffee','garage','studio','courier'].indexOf(x.id),'shops')}
@@ -316,7 +356,7 @@ function share(){if(!state.inboxEnabled){msg('Сначала включи при
 function render(){if(!state)return;clearInterval(clock);const p=$('screen');p.replaceChildren();const nav=$('nav');nav.replaceChildren();
 shortcuts(nav,[['home','Город'],['play','Игры'],['events','Кубок'],['shop','Авто'],['more','Меню']],'dock');
 if(tab==='more'){title(p,'Куда идём?');shortcuts(p,[['work','Работа'],['business','Бизнес'],['rank','Рейтинг'],['profile','Профиль'],['social','Общение'],['events','События'],['play','Игры'],['shop','Автосалон']],'choices')}
-if(tab==='home'){wallet(p);cityMap(p);cup(p,false);activitySummary(p);arcadeCard(p);goals(p)}
+if(tab==='home'){wallet(p);maxCard(p);cityMap(p);cup(p,false);activitySummary(p);arcadeCard(p);goals(p)}
 if(tab==='play')playScreen(p);if(tab==='events')v3Screen(p);
 if(tab==='work'){title(p,'Работа');wallet(p);const quick=panel(p,'activity-banner');el('h3','Не жди следующей смены',quick);el('p','Доставляй заказы и проходи мини-игры прямо сейчас.',quick);b(quick,'К заданиям',()=>go('play'));const timing=panel(p);el('div','СМЕНА / 10 МИНУТ МЕЖДУ СМЕНАМИ',timing,'eyebrow');const out=el('h3','',timing);out.style.marginTop='9px';const g=el('div',undefined,p,'stack');g.style.marginTop='14px';const buttons=[];jobs.forEach(x=>tile(g,x,t=>{const a=b(t,'Выйти на смену · +'+money(x.value),()=>call('city_job',{job:x.id}));buttons.push(a)}));const tick=()=>{const r=remaining();out.textContent=r?'Следующая смена через '+Math.floor(r/60)+':'+String(r%60).padStart(2,'0'):'Можно выходить на смену';buttons.forEach(x=>x.disabled=r>0)};tick();clock=setInterval(tick,1000)}
 if(tab==='business'){title(p,'Мой бизнес');wallet(p);const list=state.businesses||[];const total=list.reduce((s,x)=>s+x.earned,0);const hero=panel(p,'green');el('div','НАКОПЛЕННЫЙ ДОХОД',hero,'eyebrow');el('div',money(total),hero,'amount accent');el('p','Доход начисляется за полные часы, максимум за 24 часа.',hero);const g=el('div',undefined,p,'stack');g.style.marginTop='14px';for(const x of businesses){const own=list.find(v=>v.kind===x.id);tile(g,{...x,desc:own?'Уровень '+own.level+' / 5 · '+money(x.rate*own.level)+' в час':money(x.rate)+' в час'},t=>{if(!own){const a=b(t,'Открыть · '+money(x.value),()=>call('biz_buy',{kind:x.id}));a.disabled=state.cash<x.value;}else{const a=b(t,'Забрать '+money(own.earned),()=>call('biz_collect',{kind:x.id}));a.disabled=!own.earned;const u=b(t,own.level===5?'Максимальный уровень':'Улучшить · '+money(x.value*own.level),()=>call('biz_upgrade',{kind:x.id}),'alt');u.disabled=own.level===5||state.cash+own.earned<x.value*own.level;}})}b(p,'Обновить доход',()=>call('biz_state'),'alt')}
