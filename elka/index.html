@@ -1,0 +1,88 @@
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Ёлка подарков · Мой Серпухов</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fff8e4;background:radial-gradient(ellipse at 50% 68%,#14625d,#082a38 54%,#041422 92%);font:15px Arial,sans-serif;text-align:center}main{height:100svh;min-height:620px;display:flex;align-items:center;flex-direction:column;position:relative;overflow:hidden}header{width:min(94%,1120px);display:flex;align-items:center;justify-content:space-between;padding:18px 0 8px}strong{font:bold clamp(19px,3vw,28px) Georgia}em{color:#ffd78d;font-style:normal}button,a{cursor:pointer;color:inherit;font:inherit;border:0;text-decoration:none}button{background:none}#music,#mode{border:1px solid #ffffff36;background:#062333a1;padding:9px 13px;border-radius:60px;font-size:13px}#mode{font-size:11px;color:#ffdb94;letter-spacing:1px}h1{font:normal clamp(38px,7svh,78px)/1.07 Georgia;margin:1vh 0 7px;letter-spacing:-.04em;color:#ffe4ae;text-shadow:0 2px 25px #ffc66138}p{margin:0;line-height:1.45}#scene{position:relative;flex:1;width:100%;min-height:0}#tree,#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#snow{position:fixed}#box{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);aspect-ratio:5/6}#box button{position:absolute;transform:translate(-50%,-50%);width:13%;aspect-ratio:1;padding:0;transition:.25s;filter:drop-shadow(0 4px 5px #001c20)}#box button:hover,#box button:focus-visible{transform:translate(-50%,-50%) scale(1.24);filter:drop-shadow(0 0 12px gold);z-index:1}svg{width:100%;overflow:visible}.gold{background:linear-gradient(115deg,#ffd891,#fff0bf,#edb462);color:#32220d;padding:15px 34px;border-radius:40px;font-weight:bold;box-shadow:0 5px 35px #ffc86530;display:inline-block}footer{padding:0 10px 2.5svh}small{display:block;color:#cadad9;margin-top:12px}dialog{background:linear-gradient(145deg,#124b49,#071d2b);color:inherit;border:1px solid #e8c27999;border-radius:26px;width:min(92%,390px);padding:32px 22px}dialog::backdrop{background:#010f1aca;backdrop-filter:blur(6px)}dialog[open]{animation:pop .4s} @keyframes pop{from{transform:scale(.75);opacity:0}}h2{font:32px Georgia;color:#ffe1a3;margin:14px 0}dialog p{margin-bottom:20px;white-space:pre-line}#close{position:absolute;top:8px;right:9px;font-size:23px}#art{width:90px;margin:auto}#promo{font:bold 20px monospace;overflow-wrap:anywhere;display:block;margin:10px} @media(max-width:540px){#mode{position:absolute;top:68px;left:50%;transform:translateX(-50%);padding:4px 10px}header{margin-bottom:32px}p{font-size:14px}}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}#box svg{animation:sway 2.4s ease-in-out infinite alternate;transform-origin:50% 10%}#box button:nth-child(odd) svg{animation-delay:-2s}#art svg{animation:pop .5s}@media(prefers-reduced-motion:reduce){#box svg{animation:none}}#city{position:absolute;left:0;bottom:0;width:100%;height:100%;pointer-events:none}#scene{isolation:isolate}#music{min-width:100px}#modal::backdrop{background:#010f1a9c}#art{filter:drop-shadow(0 0 20px #ffcb6555)}header strong{letter-spacing:-.03em}#mode{white-space:nowrap} @media(max-width:600px){header{margin-bottom:34px}#mode{top:62px}h1{font-size:clamp(34px,10vw,46px)}}@media(max-height:700px){header{padding-top:10px}#mode{top:53px}footer{padding-bottom:10px}} </style>
+<main><header><strong><em>✦</em> Мой Серпухов</strong><span id=mode>ЗИМА 2027</span><button id=music>♫ Музыка</button></header><h1>Ёлка подарков</h1><p>Выбери коробочку на ёлке «Мой Серпухов»</p><div id=scene><canvas id=city></canvas><div id=box><canvas id=tree width=1000 height=1200></canvas></div></div><footer><button class=gold id=choose>Выбрать за меня</button><small>Один подарок на участника за всю акцию</small></footer><canvas id=snow></canvas></main>
+<dialog id=modal><button id=close aria-label="Закрыть">×</button><div id=art></div><h2 id=heading></h2><p id=desc></p><b id=promo></b><button id=go class=gold></button></dialog>
+<script>
+const $=id=>document.getElementById(id),box=$('box'),c=$('tree').getContext('2d'),f=$('snow').getContext('2d'),pi=Math.PI,random=Math.random;
+let seed=21;function r(){return(seed=seed*16807%2147483647)/2147483647}
+function cityscape(){
+const cv=$('city'),w=innerWidth,h=$('scene').clientHeight;cv.width=w*2;cv.height=h*2;const k=cv.getContext('2d');k.scale(2,2);
+let state=131;const rng=()=> (state=state*16807%2147483647)/2147483647;
+for(let i=0;i<100;i++){let x=rng()*w,y=rng()*h*.72;k.fillStyle='rgba(255,235,184,'+rng()*.7+')';k.fillRect(x,y,1.6,1.6)}
+function path(col,...pts){k.fillStyle=col;k.beginPath();for(let i=0;i<pts.length;i+=2)k.lineTo(pts[i],pts[i+1]);k.closePath();k.fill()}
+for(let side=0;side<2;side++){
+k.save();if(side){k.translate(w,0);k.scale(-1,1)}
+let base=h*.9;const unit=Math.min(w/880,h/470,1.35);
+k.translate(0,base);k.scale(unit,unit);
+for(let layer=0;layer<2;layer++){
+for(let x=-15;x<w/unit*.5;){
+let width=28+rng()*47,y=-(layer?12:38)-rng()*43,roof=y-width*.32,col=layer?'#0c2734':'#143c49';
+k.fillStyle=col;k.fillRect(x,y,width,-y+18);path(col,x-2,y,x+width/2,roof,x+width+2,y);path('#aacdd8',x-4,y,x+width/2,roof-4,x+width+3,y,x+width/2,roof+1);
+for(let u=x+6;u<x+width-5;u+=10)for(let v=y+6;v<-3;v+=13){k.fillStyle=rng()>.55?'#ffcd83':'#225061';k.fillRect(u,v,4,6)}
+x+=width+2}}
+for(let i=0;i<14;i++){let x=rng()*w/unit*.37,y=5+rng()*14,H=30+rng()*95;for(let j=0;j<4;j++){let Y=y-H+j*H*.19,W=H*(.11+j*.035);path('#06202b',x,Y,x-W,Y+H*.44,x+W,Y+H*.44);path('#97bcc7',x,Y,x-W,Y+H*.44,x,Y+H*.13,x+W,Y+H*.44)}}
+k.restore()}
+let g=k.createLinearGradient(0,h*.89,0,h);g.addColorStop(0,'#a9dce6');g.addColorStop(1,'#0d344400');k.fillStyle=g;k.beginPath();k.moveTo(0,h*.89);k.quadraticCurveTo(w*.51,h*.965,w,h*.89);k.lineTo(w,h);k.lineTo(0,h);k.fill()
+}
+function resize(){box.style.width=Math.min(innerWidth*1.05,$('scene').clientHeight*5/6)+'px';$('snow').width=innerWidth;$('snow').height=innerHeight}resize();onresize=resize;
+c.scale(2,2);
+function dot(x,y,s,color,k=c){k.fillStyle=color;k.beginPath();k.arc(x,y,s,0,pi*2);k.fill()}
+function line(x,y,a,b,w,col){c.beginPath();c.moveTo(x,y);c.lineTo(a,b);c.lineWidth=w;c.strokeStyle=col;c.stroke()}
+function halo(x,y,s,col,k=c){let g=k.createRadialGradient(x,y,0,x,y,s);g.addColorStop(0,col);g.addColorStop(1,'#ffb64300');dot(x,y,s,g,k)}
+c.lineCap='round';c.save();c.translate(250,553);c.scale(1,.14);halo(0,0,245,'#b3fffa88');c.restore();
+for(let j=10;j>=0;j--){
+let w=21+j*19,y=55+j*40;
+for(let i=0;i<115;i++){
+let a=(r()*2-1),x=250+w*a,b=y+66+r()*25-14*Math.abs(a),h=Math.min(47+r()*35,b-60);
+let col=['#03342c','#095040','#12624a','#074636','#0d5742','#16634c'][Math.floor(r()*6)];
+line(250,y-5,x,b,9,'#04362d');
+for(let t=0;t<42;t++){let l=t/42,X=x-a*h*(1-l),Y=b-h*(1-l),d=(1-l)*14+4;
+line(X,Y,X+(r()-.5)*d*2,Y+5+r()*d,1+r()*2,col);
+if(r()<.14)line(X,Y,X+6*a,Y+8,1.1,'#70b29599')}
+if(r()<.32)for(let t=0;t<14;t++)dot(x+(r()-.5)*19,b+r()*5-4,1+r()*2,'#d3f7ef88')
+}}
+let lights=[];
+for(let j=0;j<7;j++){
+let w=42+j*25;
+for(let i=0;i<=w*2;i++){let t=i/w-1,x=250+w*t,y=112+j*61+32*(1-t*t)+t*(j%2?14:-14);
+dot(x,y,1,'#ca903e');if(i%13===0){lights.push([x,y,r()*6]);halo(x,y,13,'#ffae22cc');dot(x,y,2.4,'#ffec9e')}}
+}
+for(let i=0;i<115;i++){let y=110+r()*415,x=250+(r()*2-1)*(y-43)*.412,s=3+r()*7,g=c.createRadialGradient(x-s*.32,y-s*.45,0,x,y,s);g.addColorStop(0,'#fffada');g.addColorStop(.29,i%3?'#ffc65b':'#fb5454');g.addColorStop(1,i%3?'#925022':'#75051d');dot(x,y,s,g)}
+halo(250,55,61,'#ffcb61ee');c.beginPath();for(let i=0;i<10;i++){let a=i*pi/5-pi/2,s=i%2?15:35;c.lineTo(250+s*Math.cos(a),53+s*Math.sin(a))}c.closePath();c.fillStyle='#ffdc7f';c.fill();c.strokeStyle='#fff7bd';c.stroke();
+for(let i=0;i<5;i++){let a=i*2*pi/5-pi/2;line(250,53,250+33*Math.cos(a),53+33*Math.sin(a),2,'#fffbe0')}
+let flakes=Array.from({length:125},()=>[random(),random(),.4+random()*1.7]);let burst=[];
+function frame(t){f.clearRect(0,0,innerWidth,innerHeight);let b=box.getBoundingClientRect(),k=b.width/500;for(let [x,y,a] of lights){let v=.5+.5*Math.sin(t*.002+a);halo(b.x+x*k,b.y+y*k,(6+v*15)*k,'#ffcf65ce',f);dot(b.x+x*k,b.y+y*k,(1.6+v)*k,'#fffbd9',f)}
+for(let p of flakes){p[1]=(p[1]+p[2]*.00043)%1;dot(p[0]*innerWidth+Math.sin(t*.00065+p[0]*35)*12,p[1]*innerHeight,p[2],'#efffff99',f)}
+for(let p of burst){p[0]+=p[2];p[1]+=p[3];p[3]+=.19;dot(p[0],p[1],3,p[4],f)}burst=burst.filter(p=>p[1]<innerHeight);requestAnimationFrame(frame)}requestAnimationFrame(frame);
+function gift(i){let [a,b]=[['#fc5052','#960523'],['#309ddd','#133775'],['#e15a99','#7d144c'],['#0ac3ac','#006958']][i%4];return '<svg viewBox="0 0 64 64"><defs><linearGradient id="g'+i+'" x2="1" y2="1"><stop stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient></defs><g fill="url(#g'+i+')" stroke="#ffdc8a"><rect x="8" y="24" width="48" height="35" rx="4"/><rect x="4" y="17" width="56" height="12" rx="3"/></g><path fill="#ffdb78" d="M27 17h10v42H27z"/><path d="M32 17C-3 15 18-11 32 17C46-11 67 15 32 17" fill="none" stroke="#ffda74" stroke-width="5"/></svg>'}
+let ctx,timer,step=0;function tone(n,d=.6){if(!ctx||!n)return;let t=ctx.currentTime;for(let h of [1,2,3.01]){let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=440*2**((n-69)/12)*h;g.gain.setValueAtTime(.052/h,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ctx.destination);o.start();o.stop(t+d)}}
+function play(){ctx??=new AudioContext();ctx.resume();let notes=[76,76,76,0,76,76,76,0,76,79,72,74,76,0,0,0,77,77,77,77,77,76,76,76,76,74,74,76,74,0,79,0,76,76,76,0,76,76,76,0,76,79,72,74,76,0,0,0,77,77,77,77,77,76,76,76,79,79,77,74,72,0,0,0];function tick(){if(document.hidden)return;tone(notes[step],1);if(step%4===0)tone([48,55,48,55,53,48,55,55,48,55,48,55,53,48,55,48][step/4],1.6);step=(step+1)%64}tick();timer=setInterval(tick,275);$('music').textContent='Ⅱ Пауза'}
+let muted=false;$('music').onclick=()=>{if(timer){clearInterval(timer);timer=null;muted=true;ctx.suspend();$('music').textContent='♫ Музыка'}else{muted=false;play()}};
+const signedData=new URLSearchParams(location.hash.slice(1)).get('WebAppData')||window.WebApp?.initData;
+const demo=!signedData||location.protocol==='file:'||!['moi-serpuhov.ru','www.moi-serpuhov.ru'].includes(location.hostname);
+let won=null,busy=false;
+if(demo){$('mode').textContent='ПРЕДПРОСМОТР';try{won=JSON.parse(localStorage.elkaDemo27)}catch{}}
+else{let s=document.createElement('script');s.src='https://st.max.ru/js/max-web-app.js';s.onload=()=>window.WebApp?.ready?.();document.head.append(s);$('mode').textContent='MAX · 2027'}
+const modal=$('modal');$('close').onclick=()=>modal.close();
+function show(title,d,label,fn,code=''){$('heading').textContent=title;$('desc').textContent=d;$('promo').textContent=code;$('go').textContent=label;$('go').onclick=fn||(()=>modal.close());if(!modal.open)modal.showModal()}
+function view(){let w=won;$('choose').textContent='Мой подарок';show(w.title,w.terms+(w.expires?'\nДо '+new Date(w.expires).toLocaleDateString('ru-RU',{timeZone:'Europe/Moscow'}):''),demo?'Понятно':'Скопировать код',demo?null:async()=>{try{await navigator.clipboard.writeText(w.code);$('go').textContent='Скопировано'}catch{$('go').textContent='Выдели код вручную'}},w.code)}
+async function take(){
+if(busy)return;busy=true;$('go').disabled=true;
+try{
+if(demo){won={title:'С Новым годом!',terms:'Так будет выглядеть твой подарок. Это пример, реальная попытка сохранена.',code:'ДЕМО • СЕРПУХОВ'};try{localStorage.elkaDemo27=JSON.stringify(won)}catch{}}
+else{
+let initData=signedData;if(!initData)return show('Вход через MAX','Открой ёлку внутри приложения «Мой Серпухов» в MAX.','Закрыть');
+$('go').textContent='Проверяем…';
+let result=await fetch('https://poerjmdvjiceepeuxdbv.supabase.co/functions/v1/moi-elka',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData,take:true}),signal:AbortSignal.timeout(24000)}).then(r=>r.json());
+if(result.status==='empty')return show('Скоро открытие','Доступных подарков пока нет. Попытка сохранена.','Закрыть');
+if(result.status==='subscribe')return show('Для подписчиков','Подпишись на «Мой Серпухов» в MAX и выбери подарок ещё раз.','Перейти в канал',()=>{modal.close();window.open('https://max.ru/moi_serpuhov','_blank')});
+if(result.status!=='won')throw Error();won=result}
+$('art').innerHTML=gift(20);burst=Array.from({length:110},(_,i)=>[innerWidth/2,innerHeight*.47,random()*16-8,-random()*13,['#ffc44d','#fff8de','#f65560'][i%3]]);
+[72,76,79,84].forEach((n,i)=>setTimeout(()=>tone(n,1.3),120*i));view()
+}catch{show('Повтори вход','Открой ёлку заново в MAX. Если подарок уже выпал, он сохранён.','Закрыть')}finally{busy=false;$('go').disabled=false}}
+function pick(i){if(busy)return;if(!muted&&!timer)try{play()}catch{}$('art').innerHTML=gift(i+12);if(won)return view();show('Открыть подарок?',demo?'Сейчас можно посмотреть анимацию. Настоящая попытка останется у тебя.':'Поменять подарок после открытия не получится.','Открыть',take)}
+;[[245,148],[185,234],[309,245],[137,346],[254,330],[363,362],[92,463],[229,457],[384,477]].forEach(([x,y],i)=>{let b=document.createElement('button');b.innerHTML=gift(i);b.style.left=x/5+'%';b.style.top=y/6+'%';b.setAttribute('aria-label','Подарок '+(i+1));b.onclick=()=>pick(i);box.append(b)});
+if(demo)document.querySelector('footer small').textContent='Демо • реальная попытка не расходуется';if(won)$('choose').textContent='Мой подарок';$('choose').onclick=()=>pick(Math.floor(random()*9));$('music').addEventListener('click',()=>{if(timer)$('music').textContent='Ⅱ Пауза'})
+</script></html>
