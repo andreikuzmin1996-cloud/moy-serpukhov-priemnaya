@@ -45,7 +45,14 @@ button.spot.alt{position:absolute;transform:translate(-50%,-50%);padding:0;width
 .quest .field .alt.back{background:radial-gradient(ellipse at top,#325681,#152b4c);color:#85bdec}.quest .field .alt.turned{background:#ffd28a;color:#14243a;animation:flipCard .18s ease-out}.quest .field .alt.matched{color:#84eed5;background:#134348}.field .glyph{margin:auto;width:52%;height:auto}.field .glyph svg{display:block}
 .trackbar{height:92px;margin:24px 6px;position:relative;background:repeating-linear-gradient(90deg,#0b172b 0 9%,#1d334d 9% 10%);border-radius:14px}.zone,.needle{position:absolute;height:100%;border-radius:9px}.zone{background:#23b9a2;box-shadow:0 0 20px #25fede44}.needle{width:5px;top:-8%;height:116%;background:#fff;box-shadow:0 0 12px #fff;transform:translateX(-50%)}.signal button{min-height:60px}.quest .hint{color:#ffd58b;font-size:14px}.hint:empty{margin:0}.quest button{touch-action:manipulation}
 @keyframes flipCard{from{transform:rotateY(80deg)}}
-.audio-bar{display:grid;grid-template-columns:1fr 1.35fr;gap:4px;width:clamp(146px,43vw,192px)}.audio-bar .sound-toggle{padding:7px 2px;font-size:11px;white-space:nowrap}.audio-bar [aria-pressed=true],.arcade-top [aria-pressed=true]{color:#ffda90;border-color:#ffc66d66}.audio-bar input{grid-column:span 2;width:100%;margin:0;accent-color:#ffd58b;height:20px;padding:0}.arcade-top [data-music]{padding:7px;min-width:36px}.arcade-top strong{font-size:13px}</style><link rel="stylesheet" href="town.css"><link rel="stylesheet" href="atlas.css"><link rel="stylesheet" href="shops.css"></head><body><main><header><div><div class="brand">LIVE<span>CITY</span></div><div class="eyebrow" style="margin-top:6px">СЕРПУХОВ</div></div><div class="row"><div class="audio-bar"><button id="music" data-music class="alt sound-toggle">♫ Вкл</button><button id="sound" class="alt sound-toggle" aria-label="Звуковые эффекты">Эффекты ×</button><input id="volume" type="range" min="0" max="100" step="1" aria-label="Громкость музыки"></div><span class="chip">4.0</span></div></header><div id="status" class="status hide" role="status"></div><section id="gate"><div class="hero"><div class="eyebrow accent">НОВЫЙ ГОРОД. НОВАЯ ЖИЗНЬ.</div><h1>Начни<br>с <span class="accent">нуля.</span></h1><p>Заработай на первую тачку, собери коллекцию и создай свою историю.</p></div><div class="panel intro"><h2>Вход в город</h2><p>Эксклюзивно для подписчиков «Мой Серпухов».</p><a class="cta" href="https://t.me/moi_serpuhov">Подписаться</a><button class="alt" id="check">Проверить подписку</button><p class="note">Запускай игру через @serpuhov_live_bot.</p></div></section><section id="app" class="hide"><div id="screen"></div></section><footer>LIVE CITY · Игровые деньги не имеют реальной стоимости.</footer></main><nav id="nav" class="nav hide" aria-label="Навигация"></nav><script>
+.audio-bar{display:grid;grid-template-columns:1fr 1.35fr;gap:4px;width:clamp(146px,43vw,192px)}.audio-bar .sound-toggle{padding:7px 2px;font-size:11px;white-space:nowrap}.audio-bar [aria-pressed=true],.arcade-top [aria-pressed=true]{color:#ffda90;border-color:#ffc66d66}.audio-bar input{grid-column:span 2;width:100%;margin:0;accent-color:#ffd58b;height:20px;padding:0}.arcade-top [data-music]{padding:7px;min-width:36px}.arcade-top strong{font-size:13px}.panel.power{background:radial-gradient(ellipse at 100% 0,#23535f,transparent 58%),linear-gradient(145deg,#17263e,#101425);border:1px solid #33737a}
+.power h2{margin:9px 0}.power strong{font-size:14px;color:#a6f7ed}
+.wiregrid{display:grid;gap:3px;margin:14px auto;max-width:380px}
+.wiregrid .wire{padding:0;margin:0;min-width:0;min-height:0;aspect-ratio:1;border-radius:16%;background:#29364d;color:#788ba8;transition:background .22s,color .22s;touch-action:manipulation}
+.wire svg{width:100%;height:100%;display:block}
+.wiregrid .lit{background:#185050;color:#ccff68;box-shadow:inset 0 0 12px #00ffd522}
+.lit svg{filter:drop-shadow(0 0 3px #aaff5066)}
+</style><link rel="stylesheet" href="town.css"><link rel="stylesheet" href="atlas.css"><link rel="stylesheet" href="shops.css"></head><body><main><header><div><div class="brand">LIVE<span>CITY</span></div><div class="eyebrow" style="margin-top:6px">СЕРПУХОВ</div></div><div class="row"><div class="audio-bar"><button id="music" data-music class="alt sound-toggle">♫ Вкл</button><button id="sound" class="alt sound-toggle" aria-label="Звуковые эффекты">Эффекты ×</button><input id="volume" type="range" min="0" max="100" step="1" aria-label="Громкость музыки"></div><span class="chip">4.0</span></div></header><div id="status" class="status hide" role="status"></div><section id="gate"><div class="hero"><div class="eyebrow accent">НОВЫЙ ГОРОД. НОВАЯ ЖИЗНЬ.</div><h1>Начни<br>с <span class="accent">нуля.</span></h1><p>Заработай на первую тачку, собери коллекцию и создай свою историю.</p></div><div class="panel intro"><h2>Вход в город</h2><p>Эксклюзивно для подписчиков «Мой Серпухов».</p><a class="cta" href="https://t.me/moi_serpuhov">Подписаться</a><button class="alt" id="check">Проверить подписку</button><p class="note">Запускай игру через @serpuhov_live_bot.</p></div></section><section id="app" class="hide"><div id="screen"></div></section><footer>LIVE CITY · Игровые деньги не имеют реальной стоимости.</footer></main><nav id="nav" class="nav hide" aria-label="Навигация"></nav><script>
 const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();const $=id=>document.getElementById(id);let state=null,tab='home',busy=false,clock=null,noticeTimer=null;const api='https://poerjmdvjiceepeuxdbv.supabase.co/functions/v1/serpuhov-live';
 const money=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₵';
 const jobs=[{id:'courier',icon:'📦',title:'Курьер',desc:'Доставка заказов по городу',value:180,c:'green'},{id:'studio',icon:'🎧',title:'Студия',desc:'Смена на звукозаписи',value:220,c:'purple'},{id:'garage',icon:'🔧',title:'Автосервис',desc:'Ремонт и обслуживание',value:200,c:'blue'}];
@@ -214,7 +221,7 @@ if(performance.now()-r.started>290000){field.replaceChildren();actions.replaceCh
  }
  paint()
 }
-function playScreen(p){if(round){drawActivity(p);return}title(p,'Игровой зал');wallet(p);b(p,'Городские события и награды',()=>go('events'),'alt');const a=state.activity||{};for(const x of modes){const h=panel(p,'activity-card');el('div',x.icon+' / ГОРОДСКАЯ МИССИЯ',h,'eyebrow accent');el('h3',x.title,h);el('p',x.desc,h);const price=x.id==='delivery'?(state.assets.includes('bike')?70:40):35;const bt=b(h,'Начать · +'+money(price),()=>startActivity(x.id));bt.disabled=(x.id==='delivery'?a.deliveries:a.puzzles)>=30;}arcadeCard(p);activitySummary(p);el('p','Награды за первые 30 доставок и 30 мини-игр в сутки. Новый день начинается по Москве. Игровая валюта не имеет реальной стоимости.',p,'note');}
+function playScreen(p){if(round){drawActivity(p);return}title(p,'Игровой зал');wallet(p);lights.card(p);b(p,'Городские события и награды',()=>go('events'),'alt');const a=state.activity||{};for(const x of modes){const h=panel(p,'activity-card');el('div',x.icon+' / ГОРОДСКАЯ МИССИЯ',h,'eyebrow accent');el('h3',x.title,h);el('p',x.desc,h);const price=x.id==='delivery'?(state.assets.includes('bike')?70:40):35;const bt=b(h,'Начать · +'+money(price),()=>startActivity(x.id));bt.disabled=(x.id==='delivery'?a.deliveries:a.puzzles)>=30;}arcadeCard(p);activitySummary(p);el('p','Награды за первые 30 доставок и 30 мини-игр в сутки. Новый день начинается по Москве. Игровая валюта не имеет реальной стоимости.',p,'note');}
 
 let arcadeClose=null;
 function arcadeCard(p){const a=panel(p,'arcade-banner');el('div','НОЧНАЯ ГОНКА',a,'eyebrow accent');el('h3','NIGHT RACER',a);art(a,4);el('p','Обгоняй соперников и включай нитро на прямой.',a);b(a,'▶  ИГРАТЬ БЕСПЛАТНО',openArcade);}
@@ -355,8 +362,8 @@ function tile(p,x,action){const t=panel(p,'tile '+x.c);const top=el('div',undefi
 function share(){if(!state.inboxEnabled){msg('Сначала включи приём комплиментов');return}tg.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(state.shareLink)+'&text='+encodeURIComponent('Отправь мне анонимный комплимент в LIVE CITY!'))}
 function render(){if(!state)return;clearInterval(clock);const p=$('screen');p.replaceChildren();const nav=$('nav');nav.replaceChildren();
 shortcuts(nav,[['home','Город'],['play','Игры'],['events','Кубок'],['shop','Авто'],['more','Меню']],'dock');
-if(tab==='more'){title(p,'Куда идём?');shortcuts(p,[['work','Работа'],['business','Бизнес'],['rank','Рейтинг'],['profile','Профиль'],['social','Общение'],['events','События'],['play','Игры'],['shop','Автосалон']],'choices')}
-if(tab==='home'){wallet(p);maxCard(p);cityMap(p);cup(p,false);activitySummary(p);arcadeCard(p);goals(p)}
+if(tab==='lights')lights.screen(p);if(tab==='more'){title(p,'Куда идём?');shortcuts(p,[['work','Работа'],['business','Бизнес'],['rank','Рейтинг'],['profile','Профиль'],['social','Общение'],['events','События'],['play','Игры'],['shop','Автосалон']],'choices')}
+if(tab==='home'){wallet(p);lights.card(p);maxCard(p);cityMap(p);cup(p,false);activitySummary(p);arcadeCard(p);goals(p)}
 if(tab==='play')playScreen(p);if(tab==='events')v3Screen(p);
 if(tab==='work'){title(p,'Работа');wallet(p);const quick=panel(p,'activity-banner');el('h3','Не жди следующей смены',quick);el('p','Доставляй заказы и проходи мини-игры прямо сейчас.',quick);b(quick,'К заданиям',()=>go('play'));const timing=panel(p);el('div','СМЕНА / 10 МИНУТ МЕЖДУ СМЕНАМИ',timing,'eyebrow');const out=el('h3','',timing);out.style.marginTop='9px';const g=el('div',undefined,p,'stack');g.style.marginTop='14px';const buttons=[];jobs.forEach(x=>tile(g,x,t=>{const a=b(t,'Выйти на смену · +'+money(x.value),()=>call('city_job',{job:x.id}));buttons.push(a)}));const tick=()=>{const r=remaining();out.textContent=r?'Следующая смена через '+Math.floor(r/60)+':'+String(r%60).padStart(2,'0'):'Можно выходить на смену';buttons.forEach(x=>x.disabled=r>0)};tick();clock=setInterval(tick,1000)}
 if(tab==='business'){title(p,'Мой бизнес');wallet(p);const list=state.businesses||[];const total=list.reduce((s,x)=>s+x.earned,0);const hero=panel(p,'green');el('div','НАКОПЛЕННЫЙ ДОХОД',hero,'eyebrow');el('div',money(total),hero,'amount accent');el('p','Доход начисляется за полные часы, максимум за 24 часа.',hero);const g=el('div',undefined,p,'stack');g.style.marginTop='14px';for(const x of businesses){const own=list.find(v=>v.kind===x.id);tile(g,{...x,desc:own?'Уровень '+own.level+' / 5 · '+money(x.rate*own.level)+' в час':money(x.rate)+' в час'},t=>{if(!own){const a=b(t,'Открыть · '+money(x.value),()=>call('biz_buy',{kind:x.id}));a.disabled=state.cash<x.value;}else{const a=b(t,'Забрать '+money(own.earned),()=>call('biz_collect',{kind:x.id}));a.disabled=!own.earned;const u=b(t,own.level===5?'Максимальный уровень':'Улучшить · '+money(x.value*own.level),()=>call('biz_upgrade',{kind:x.id}),'alt');u.disabled=own.level===5||state.cash+own.earned<x.value*own.level;}})}b(p,'Обновить доход',()=>call('biz_state'),'alt')}
@@ -365,5 +372,110 @@ if(tab==='rank'){title(p,'Легенды города');const prof=panel(p,'purp
 if(tab==='social'){title(p,'Комплименты');if(state.destination){const s=panel(p,'purple');el('h3','Ты по ссылке друга',s);el('p','Выбери одно доброе сообщение. Имя отправителя не показывается получателю.',s);Object.entries(notes).forEach(([kind,label])=>b(s,label,()=>call('city_send',{kind}),'alt'))}const a=panel(p,'purple');a.style.marginTop='12px';el('h3','Твой личный ящик',a);el('p',state.inboxEnabled?'Приём открыт. Поделись ссылкой с друзьями.':'Включи приём, если хочешь получать сообщения.',a);b(a,state.inboxEnabled?'Поделиться ссылкой':'Включить приём',()=>state.inboxEnabled?share():call('city_inbox',{enabled:true}));if(state.inboxEnabled)b(a,'Выключить приём',()=>call('city_inbox',{enabled:false}),'alt');title(p,'Входящие · '+state.notes.length);const g=el('div',undefined,p,'stack');if(!state.notes.length)el('p','Пока нет комплиментов.',panel(g));state.notes.forEach(n=>{const c=panel(g);el('div','АНОНИМНО',c,'eyebrow');el('h3',notes[n.kind]||'Комплимент',c);const x=el('div',undefined,c,'actions');b(x,'Скрыть',()=>call('city_hide',{id:n.id}),'alt');b(x,'Блокировать',()=>call('city_block',{id:n.id}),'alt');b(x,'Жалоба',()=>call('city_report',{id:n.id}),'alt')});el('p','Только готовые доброжелательные сообщения. Отправители не видны получателям, но сервер хранит их ID для защиты от злоупотреблений.',p,'note');b(p,'Обновить',()=>call('city_state'),'alt')}
 if(tab==='profile'){title(p,'Твой персонаж');wallet(p);const a=panel(p);el('div','КОЛЛЕКЦИЯ',a,'eyebrow');el('div',state.assets.length+' / '+items.length,a,'amount');el('p','Покупки пока коллекционные и не дают пассивного дохода.',a);title(p,'Моё имущество');const g=el('div',undefined,p,'grid');items.filter(x=>state.assets.includes(x.id)).forEach(x=>tile(g,x,t=>el('span','ПРИОБРЕТЕНО',t,'tag')));if(!state.assets.length){el('p','Начни с первой покупки.',p);b(p,'В магазин',()=>go('shop'))}b(p,'Обновить профиль',()=>call('city_state'),'alt')}
 }
+const lights=(()=>{
+ const names=['Центр','Заборье','Ногинка','Ивановские Дворики','Красный Текстильщик'];
+ const day=()=>Math.floor((Date.now()+10800000)/86400000);
+ const rotate=m=>(m<<1&15)|(m>>3);
+ const step=(i,d,n)=>[i>=n?i-n:-1,i%n<n-1?i+1:-1,i<n*n-n?i+n:-1,i%n?i-1:-1][d];
+ function generate(date,l){
+  let seed=(Math.imul(date,2654435761)^Math.imul(l+1,1597334677))>>>0;
+  function pick(k){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor(seed*k/4294967296)}
+  const n=[3,4,4,5,5][l]||5+pick(2),src=Math.floor(n/2)*(n+1),goal=Array(n*n).fill(0),edges=[];
+  function add(i){for(let d=0;d<4;d++){const j=step(i,d,n);if(j>=0&&!goal[j])edges.push([i,d,j])}}
+  add(src);
+  while(edges.length){
+   const [i,d,j]=edges.splice(pick(edges.length),1)[0];if(goal[j])continue;
+   goal[i]|=1<<d;goal[j]|=1<<((d+2)%4);add(j)
+  }
+  let par=0;
+  const cells=goal.map((m,i)=>{
+   let a=m;
+   if(i!==src&&(l||pick(2)))for(let k=pick(4);k--; )a=rotate(a);
+   for(let v=a;v!==m;v=rotate(v))par++;
+   return a
+  });
+  if(!par){const i=goal.findIndex((m,i)=>i!==src&&rotate(m)!==m);cells[i]=rotate(rotate(rotate(goal[i])));par=1}
+  return {n,src,goal,cells,par,moves:0,hints:0}
+ }
+ function connected({src,n,cells}){
+  const on=new Set([src]);
+  for(const i of on)for(let d=0;d<4;d++){
+   const j=step(i,d,n);
+   if((cells[i]&(1<<d))&&(cells[j]&(1<<((d+2)%4))))on.add(j)
+  }
+  return on
+ }
+ const key='lc.light.1.'+(tg?.initDataUnsafe?.user?.id||'guest');
+ let data,local=true;
+ try{data=JSON.parse(localStorage.getItem(key))}catch{local=false}
+ function save(){try{localStorage.setItem(key,JSON.stringify(data))}catch{local=false}}
+ function refresh(){
+  if(data?.date!==day()){
+   data={date:day(),stars:[],level:0,best:data?.best||0,days:data?.days||0};save()
+  }
+ }
+ const total=()=>data.stars.reduce((s,x)=>s+x,0);
+ function card(p){
+  refresh();const h=panel(p,'power');
+  el('div','КАРТА ДНЯ   /   '+data.stars.length+' ИЗ 5   ·   ★ '+total(),h,'eyebrow accent');
+  el('h2','Огни Серпухова',h);
+  el('p',data.level>=5?'Город сияет! Дальше — бесконечные кварталы.':'Поверни линии и верни свет в пять районов. Новая карта в полночь по Москве.',h);
+  b(h,data.level>=5?'Квартал '+(data.level-4):'Играть · '+names[data.level],()=>go('lights'))
+ }
+ function screen(p){
+  refresh();
+  const l=data.level,r=data.round||=generate(data.date,l),h=panel(p,'power');
+  save();
+  el('div',l<5?'ОГНИ СЕРПУХОВА   /   '+(l+1)+' ИЗ 5':'СВОБОДНАЯ ИГРА   /   '+(l-4),h,'eyebrow accent');
+  el('h2',names[l%5],h);
+  const stat=el('strong','',h),grid=el('div',undefined,h,'wiregrid');
+  grid.style.gridTemplateColumns='repeat('+r.n+',1fr)';
+  const tiles=r.cells.map((m,i)=>{
+   const t=b(grid,'',()=>{
+    if(r.won||i===r.src||rotate(r.cells[i])===r.cells[i])return;
+    if(day()!==data.date){render();return}
+    r.cells[i]=rotate(r.cells[i]);r.moves++;paint()
+   },'wire');
+   t.setAttribute('aria-label',i===r.src?'Источник':'Повернуть участок '+(i+1));
+   return t
+  });
+  const foot=el('div',undefined,h);
+  function paint(){
+   const on=connected(r);
+   stat.textContent='Свет '+on.size+'/'+tiles.length+'   ·   Ходы '+r.moves+'   ·   Цель '+r.par;
+   tiles.forEach((t,i)=>{
+    t.classList.toggle('lit',on.has(i));
+    const path=['M20 20V0','M20 20H40','M20 20V40','M20 20H0'].filter((_,d)=>r.cells[i]&(1<<d)).join('');
+    t.innerHTML='<svg viewBox="0 0 40 40"><path d="'+path+'" stroke="currentColor" stroke-width="4"/><circle cx="20" cy="20" r="'+(i===r.src?10:5)+'" fill="currentColor"/>'+(i===r.src?'<path fill="#142134" d="M22 12L14 21H19L18 28L26 18H21Z"/>':'')+'</svg>'
+   });
+   foot.replaceChildren();
+   if(on.size===tiles.length){
+    const stars=r.hints?1:r.moves<=r.par?3:2;
+    if(!r.won){
+     r.won=true;
+     if(l<5){data.stars[l]=Math.max(stars,data.stars[l]||0);data.best=Math.max(data.best,total());if(l===4&&!data.complete){data.days++;data.complete=true}}
+     tg?.HapticFeedback?.notificationOccurred?.('success')
+    }
+    el('h3','★'.repeat(stars)+'  '+(l===4?'Весь город сияет!':'Свет вернулся!'),foot,'accent');
+    b(foot,l===4?'Играть дальше без лимита':'Следующий район',()=>{data.level++;data.round=null;render();window.scrollTo(0,0)});
+    b(foot,'Улучшить результат',()=>{data.round=null;render()},'alt');
+    if(data.complete)b(foot,'Скопировать вызов друзьям',async e=>{
+     const s='Я зажёг все 5 районов в LIVE CITY! Мой результат — '+total()+'/15 ★. Сколько соберёшь ты на сегодняшней карте «Огни Серпухова»?';
+     try{await navigator.clipboard.writeText(s);e.target.textContent='Скопировано'}catch{el('p',s,foot)}
+    },'alt')
+   }else{
+    el('p','Нажимай на клетки, чтобы повернуть линии по часовой стрелке. Соедини все точки с молнией. Сама молния неподвижна.',foot);
+    b(foot,'Подсказка · до 1 ★',()=>{const i=r.cells.findIndex((m,i)=>m!==r.goal[i]);r.hints++;save();tiles[i].animate([{background:'#ffac41'},{background:'#ffac4133'}],{duration:600,iterations:3});el('p','Поверни клетку №'+(i+1)+' по счёту слева направо.',foot)},'alt');
+    el('p','3 ★ за цель или лучше, 2 ★ за прохождение без подсказок.',foot,'note')
+   }
+   save()
+  }
+  paint();
+  el('p','Сегодня '+total()+'/15 ★ · Рекорд '+data.best+' ★ · Полных карт '+data.days,h);
+  el('p',local?'Звёзды сохраняются на этом устройстве отдельно от монет.':'Хранилище недоступно. Прогресс сохранится до закрытия игры.',h,'note');
+  b(h,'В игровой зал',()=>go('play'),'alt')
+ }
+ return {card,screen}
+})();
 $('check').onclick=()=>call('auto_state');if(tg?.initData){introSplash();call('auto_state');}
 </script></body></html>
