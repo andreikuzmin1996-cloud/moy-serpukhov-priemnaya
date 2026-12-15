@@ -52,7 +52,26 @@ button.spot.alt{position:absolute;transform:translate(-50%,-50%);padding:0;width
 .wire svg{width:100%;height:100%;display:block}
 .wiregrid .lit{background:#185050;color:#ccff68;box-shadow:inset 0 0 12px #00ffd522}
 .lit svg{filter:drop-shadow(0 0 3px #aaff5066)}
-</style><link rel="stylesheet" href="town.css"><link rel="stylesheet" href="atlas.css"><link rel="stylesheet" href="shops.css"></head><body><main><header><div><div class="brand">LIVE<span>CITY</span></div><div class="eyebrow" style="margin-top:6px">СЕРПУХОВ</div></div><div class="row"><div class="audio-bar"><button id="music" data-music class="alt sound-toggle">♫ Вкл</button><button id="sound" class="alt sound-toggle" aria-label="Звуковые эффекты">Эффекты ×</button><input id="volume" type="range" min="0" max="100" step="1" aria-label="Громкость музыки"></div><span class="chip">4.0</span></div></header><div id="status" class="status hide" role="status"></div><section id="gate"><div class="hero"><div class="eyebrow accent">НОВЫЙ ГОРОД. НОВАЯ ЖИЗНЬ.</div><h1>Начни<br>с <span class="accent">нуля.</span></h1><p>Новинка · «Огни Серпухова». Верни свет пяти районам — новая карта каждый день.</p></div><div class="panel intro"><h2>Вход в город</h2><p>Эксклюзивно для подписчиков «Мой Серпухов».</p><a class="cta" href="https://t.me/moi_serpuhov">Подписаться</a><button class="alt" id="check">Проверить подписку</button><p class="note">Запускай игру через @serpuhov_live_bot.</p></div></section><section id="app" class="hide"><div id="screen"></div></section><footer>LIVE CITY · Игровые деньги не имеют реальной стоимости.</footer></main><nav id="nav" class="nav hide" aria-label="Навигация"></nav><script>
+</style><link rel="stylesheet" href="town.css"><link rel="stylesheet" href="atlas.css"><link rel="stylesheet" href="shops.css"><style>#screen .life{background:linear-gradient(125deg,#182637,#101925);border:1px solid #2c4056;border-radius:20px;padding:16px;margin:12px 0;color:#f1f7ff;overflow-wrap:anywhere}
+.life h3{margin:0 0 6px;font-size:19px;letter-spacing:-.4px}.life p{font-size:14px;line-height:1.45;color:#bbcadc;margin:8px 0}
+.life button.alt{background:#29394d;color:#eef6ff}
+.ledger,.identity{display:flex;align-items:center;gap:10px}
+.ledger{justify-content:space-between;font-size:14px;padding:9px 0;border-bottom:1px solid #ffffff12;font-variant-numeric:tabular-nums}
+.ledger strong{white-space:nowrap}.ledger span{min-width:0;overflow-wrap:anywhere}
+.ledger.yours{color:var(--acid);font-weight:750}.overview .ledger{padding:5px 0}.overview strong{font-size:19px}
+.identity{padding:6px 0 13px}.identity>div{overflow-wrap:anywhere}.identity .note{margin:3px 0 0}
+.identity .place{margin:0 0 0 auto;width:auto;white-space:nowrap;padding:10px 13px}
+.portrait{width:44px;height:44px;flex-shrink:0;display:grid;place-items:center;background:linear-gradient(135deg,#83c9ff,#cbfb83);border-radius:50%;font-weight:900;color:#142231;font-size:21px}
+.skyline{position:relative;overflow:hidden;border-radius:22px;isolation:isolate;border:1px solid #455876}
+.skyline svg{display:block;width:100%;height:auto}
+.skyline button{position:absolute;transform:translate(-50%,-50%);padding:9px 11px;width:auto;background:#0b1528f5;border:1px solid #d5faff99;box-shadow:0 4px 10px #06183266;color:white;border-radius:11px;font-size:13px;font-weight:800;margin:0}
+.skyline button:first-of-type{background:var(--acid);color:#152127}
+.skyline .drive{animation:ride2 8s linear infinite}.skyline .d1{animation:ride2 6s -3s linear infinite reverse}
+@keyframes ride2{from{transform:translateX(-28px)}to{transform:translateX(370px)}}
+.flakes{animation:snowfall2 5s linear infinite}
+@keyframes snowfall2{from{transform:translateY(-15px);opacity:0}40%{opacity:.9}to{transform:translateY(50px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.skyline .drive,.skyline .d1,.flakes{animation:none}}
+</style></head><body><main><header><div><div class="brand">LIVE<span>CITY</span></div><div class="eyebrow" style="margin-top:6px">СЕРПУХОВ</div></div><div class="row"><div class="audio-bar"><button id="music" data-music class="alt sound-toggle">♫ Вкл</button><button id="sound" class="alt sound-toggle" aria-label="Звуковые эффекты">Эффекты ×</button><input id="volume" type="range" min="0" max="100" step="1" aria-label="Громкость музыки"></div><span class="chip">4.0</span></div></header><div id="status" class="status hide" role="status"></div><section id="gate"><div class="hero"><div class="eyebrow accent">ВТОРАЯ ЖИЗНЬ В СЕРПУХОВЕ</div><h1>Начни<br>с <span class="accent">нуля.</span></h1><p>LIVE CITY 2.0 · Выбери профессию, купи жильё и стань мэром Серпухова.</p></div><div id="preview"></div><div class="panel intro"><h2>Вход в город</h2><p>Эксклюзивно для подписчиков «Мой Серпухов».</p><a class="cta" href="https://t.me/moi_serpuhov">Подписаться</a><button class="alt" id="check">Проверить подписку</button><p class="note">Запускай игру через @serpuhov_live_bot.</p></div></section><section id="app" class="hide"><div id="screen"></div></section><footer>LIVE CITY · Игровые деньги не имеют реальной стоимости.</footer></main><nav id="nav" class="nav hide" aria-label="Навигация"></nav><script>
 const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();const $=id=>document.getElementById(id);let state=null,tab='home',busy=false,clock=null,noticeTimer=null;const api='https://poerjmdvjiceepeuxdbv.supabase.co/functions/v1/serpuhov-live';
 const money=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₵';
 const jobs=[{id:'courier',icon:'📦',title:'Курьер',desc:'Доставка заказов по городу',value:180,c:'green'},{id:'studio',icon:'🎧',title:'Студия',desc:'Смена на звукозаписи',value:220,c:'purple'},{id:'garage',icon:'🔧',title:'Автосервис',desc:'Ремонт и обслуживание',value:200,c:'blue'}];
@@ -62,6 +81,7 @@ const carModels=[{id:'frost',title:'Иней',value:5500,speed:63,color:'#60ebff
 const metrics=[['wealth','Миллионеры'],['business','Бизнесмены'],['cars','Автолюбители'],['wins','Гонщики'],['xp','Легенды']];
 let rankMetric='wealth';
 const paths={
+estate:'M4 21V4H20V21ZM8 9H10M14 9H16M8 14H10M14 14H16',hall:'M2 9L12 3L22 9ZM5 11V19M12 11V19M19 11V19M2 21H22',office:'M4 6H20V20H4ZM9 6V3H15V6M4 13H20',market:'M3 4H6L8 16H19L22 8H7M9 20H10M17 20H18',
 home:'M3 21V10L12 3L21 10V21H15V14H9V21Z',
 work:'M4 7H20Q22 7 22 9V19Q22 21 20 21H4Q2 21 2 19V9Q2 7 4 7 M8 7V4H16V7 M2 12Q12 16 22 12 M12 13V16',
 business:'M3 11V21H21V11M2 9L5 3H19L22 9Q22 15 17 11Q12 15 7 11Q2 15 2 9M9 21V15H15V21',
@@ -296,8 +316,8 @@ function el(tag,txt,parent,cls){const x=document.createElement(tag);if(txt!==und
 function b(parent,txt,fn,cls=''){const x=el('button',txt,parent,cls);x.onclick=fn;return x}
 function panel(p,cls=''){return el('section',undefined,p,'panel '+cls)}
 function msg(txt){clearTimeout(noticeTimer);$('status').textContent=txt;$('status').classList.toggle('hide',!txt);if(txt)noticeTimer=setTimeout(()=>{$('status').classList.add('hide')},7000)}
-async function call(action,extra={}){if(busy){msg('Предыдущее действие ещё выполняется.');return;}if(!tg?.initData){msg('Открой игру через Telegram');return}busy=true;msg('Подключаемся…');try{const r=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:tg.initData,action,...extra}),signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(15000):undefined});const j=await r.json();if(!r.ok||j.error){if(r.status===401||r.status===403){$('gate').classList.remove('hide');$('app').classList.add('hide');$('nav').classList.add('hide')}msg(j.error||'Ошибка сервера');return}const old=state;state={...state,...j};if(action==='play_start'&&j.activity?.code){round=mission(j.activity.kind,j.activity.code);window.scrollTo(0,0)}if(action==='play_finish')resetRound();feedback(j,old,action);if(j.metric)rankMetric=j.metric;if((action==='city_state'||action==='biz_state'||action==='auto_state')&&state.destination&&tab==='home')tab='social';$('gate').classList.add('hide');$('app').classList.remove('hide');$('nav').classList.remove('hide');render();msg(({v3_daily:'Подарок получен! +100 ₵',v3_event:'Событие выполнено! +150 ₵',v3_report:'Сообщение отправлено разработчику.',play_finish:'Задание выполнено! +'+money(j.playReward||0),play_bonus:'Ежедневный бонус получен!',auto_buy:'Автомобиль в гараже!',auto_tune:'Тюнинг установлен!',auto_profile:'Профиль сохранён!',auto_race:j.raceResult?(j.raceResult.win?'Заезд пройден! +':'Тренировка завершена. +')+money(j.raceResult.reward):'Заезд завершён',biz_buy:'Бизнес открыт!',biz_collect:'Доход получен!',biz_upgrade:'Бизнес улучшен!',city_job:'Смена завершена. Деньги начислены!',city_buy:'Покупка в коллекции!',city_send:'Комплимент отправлен!',city_report:'Жалоба сохранена, отправитель заблокирован.',city_block:'Отправитель заблокирован.',city_hide:'Сообщение скрыто.'})[action]||'');}catch{msg('Не удалось подключиться. Попробуй ещё раз.')}finally{busy=false;if(state)render();if(state&&tab==="home"&&(action==="auto_state"||action==="biz_state"))call("v3_state")}}
-function go(t){if(busy){msg('Дождись завершения текущего действия.');return;}if(t!=='play')resetRound();tab=t;render();window.scrollTo(0,0);if(t==='business'||t==='home')call('biz_state');if(t==='play')call('play_state');if(t==='events')call('v3_state');if(t==='rank'||t==='shop')call('auto_state',{metric:rankMetric})}
+async function call(action,extra={}){if(busy){msg('Предыдущее действие ещё выполняется.');return;}if(!tg?.initData){msg('Открой игру через Telegram');return}busy=true;msg('Подключаемся…');try{const r=await fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:tg.initData,action,...extra}),signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(15000):undefined});const j=await r.json();if(!r.ok||j.error){if(r.status===401||r.status===403){$('gate').classList.remove('hide');$('app').classList.add('hide');$('nav').classList.add('hide')}msg(j.error||'Ошибка сервера');return}const old=state;state={...state,...j};if(action==='play_start'&&j.activity?.code){round=mission(j.activity.kind,j.activity.code);window.scrollTo(0,0)}if(action==='play_finish')resetRound();feedback(j,old,action);if(extra.mode==='life2'&&extra.op!=='view')window.scrollTo(0,0);if(j.metric)rankMetric=j.metric;if((!old&&action==='auto_state')&&state.destination&&tab==='home')tab='social';$('gate').classList.add('hide');$('app').classList.remove('hide');$('nav').classList.remove('hide');render();msg(({city_state:extra.op&&extra.op!=='view'?(j.cash===old.cash?'Готово':'Готово · '+(j.cash-old.cash>0?'+':'')+money(j.cash-old.cash)):'',v3_daily:'Подарок получен! +100 ₵',v3_event:'Событие выполнено! +150 ₵',v3_report:'Сообщение отправлено разработчику.',play_finish:'Задание выполнено! +'+money(j.playReward||0),play_bonus:'Ежедневный бонус получен!',auto_buy:'Автомобиль в гараже!',auto_tune:'Тюнинг установлен!',auto_profile:'Профиль сохранён!',auto_race:j.raceResult?(j.raceResult.win?'Заезд пройден! +':'Тренировка завершена. +')+money(j.raceResult.reward):'Заезд завершён',biz_buy:'Бизнес открыт!',biz_collect:'Доход получен!',biz_upgrade:'Бизнес улучшен!',city_job:'Смена завершена. Деньги начислены!',city_buy:'Покупка в коллекции!',city_send:'Комплимент отправлен!',city_report:'Жалоба сохранена, отправитель заблокирован.',city_block:'Отправитель заблокирован.',city_hide:'Сообщение скрыто.'})[action]||'');}catch{msg('Не удалось подключиться. Попробуй ещё раз.')}finally{busy=false;if(state)render();if(state&&lifeUI.pages.includes(tab)&&extra.mode!=='life2')lifeUI.act('view')}}
+function go(t){if(busy){msg('Дождись завершения текущего действия.');return;}if(t!=='play')resetRound();tab=t;render();window.scrollTo(0,0);if(lifeUI.pages.includes(t))lifeUI.act('view');if(t==='business')call('biz_state');if(t==='play')call('play_state');if(t==='events')call('v3_state');if(t==='shop')call('auto_state',{metric:rankMetric})}
 function title(p,s){el('h2',s,p)}
 function goals(p){const a=panel(p,'green');el('div','ТВОЙ ПУТЬ / ПРОГРЕСС',a,'eyebrow accent');const list=[{name:'Первый транспорт',done:(state.assets||[]).includes('bike'),cost:600,tab:'shop'},{name:'Свой бизнес',done:(state.businesses||[]).length>0,cost:900,tab:'business'},{name:'Первая машина',done:(state.cars||[]).length>0,cost:1100,tab:'shop'},{name:'Уровень 10',done:state.xp>=900,tab:'play'}];const n=list.filter(x=>x.done).length;el('h3',n===list.length?'Легенда города!':'От новичка до легенды · '+n+'/'+list.length,a);progressBar(a,n,list.length);for(const g of list){const row=el('div',undefined,a,'row');el('strong',(g.done?'✓ ':'○ ')+g.name,row);el('small',g.done?'Готово':g.cost?money(g.cost):'900 XP',row)}const next=list.find(x=>!x.done);if(next)b(a,'Следующая цель →',()=>go(next.tab));}function cup(p,full){
 const v=state.v3,a=panel(p,'winter');
@@ -307,7 +327,7 @@ if(!full&&!v.dailyClaimed)b(a,'🎁 Забрать 100 ₵',()=>call('v3_daily')
 if(!full&&v.dailyClaimed)el('p','Подарок получен · следующий после 00:00 МСК',a);
 if(v.prize)b(a,'Забрать приз за неделю · '+v.prize+' ₵',()=>call('v3_state',{collect:'podium'}));
 if(!full){el('p',v.teams?.[0]?.score?'Лидирует '+v.teams[0].team+' · '+v.teams[0].score+' оч.':'Каждая доставка и мини-игра приносит району одно очко.',a);b(a,v.team?'Таблица и призы':'Выбрать район',()=>go('events'),'alt');return}
-el('p','С понедельника по воскресенье по Москве. Все доставки и мини-игры за неделю идут в зачёт выбранного района. Сменить команду можно в понедельник.',a);
+el('p','С понедельника по воскресенье по Москве. Одна оплаченная доставка или мини-игра из ежедневных заданий = 1 очко района. «Огни Серпухова» и свободные гонки не учитываются. Очки не влияют на личное состояние. Сменить команду можно в понедельник.',a);
 if(!v.team)for(const team of ['Центр','Заборье','Ногинка','Ивановские Дворики','Красный Текстильщик'])b(a,team,()=>call('v3_state',{team}),'alt');
 for(const t of v.teams||[]){el('strong',t.team+' · '+t.score+' оч. · '+t.members+' игр.',a);progressBar(a,t.score,Math.max(1,v.teams[0].score))}
 b(a,'Заработать очки',()=>go('play'));
@@ -355,22 +375,22 @@ function drawMax(a){
  b(a,s==='ready'?'Обновить ссылку':s?'Подключить другой аккаунт':'Повторить',()=>maxRequest(s?'max_reset':'max_start'),'alt')
 }
 function v3Screen(p){cup(p,true);title(p,'Городские события');wallet(p);maxCard(p);const v=state.v3;if(!v){b(p,'Загрузить события',()=>call('v3_state'));return}const daily=panel(p,'green');el('h3','🎁 Ежедневный подарок',daily);el('p','Заходи каждый день и получай 100 ₵.',daily);b(daily,v.dailyClaimed?'Получено ✓':'Забрать 100 ₵',()=>call('v3_daily')).disabled=v.dailyClaimed;const event=panel(p,'purple');const names=['Воскресный марафон','Утро на Ворошилова','Курьерский вызов','День на Советской','Городской движ','Вечер у Корстона','Выходные в Питомнике'];el('h3',names[new Date(v.day+'T12:00:00Z').getUTCDay()],event);el('p','Выполни доставки или мини-игры: '+v.eventProgress+'/'+v.eventGoal,event);progressBar(event,v.eventProgress,v.eventGoal);b(event,v.eventClaimed?'Награда получена ✓':'Забрать 150 ₵',()=>call('v3_event')).disabled=v.eventClaimed||v.eventProgress<v.eventGoal;b(event,'К заданиям',()=>go('play'),'alt');title(p,'Турниры города');for(const [key,name] of [['daily','Сегодня'],['weekly','На этой неделе']]){const a=panel(p);el('h3',name,a);const rows=v.boards?.[key]||[];if(!rows.length)el('p','Пока нет участников',a);rows.forEach((x,i)=>{const row=el('div',undefined,a,'row');el('strong','#'+(i+1)+' '+x.nickname,row);el('span',x.score+' оч.',row,'tag')});}b(p,'Участвовать в рейтинге',()=>go('rank'),'alt');title(p,'Достижения');const a=panel(p);for(const [key,name] of [['bike','🚲 На колёсах'],['business','☕ Предприниматель'],['car','🏎 Автолюбитель'],['level10','⭐ Легенда города'],['loft','🏙 Владелец лофта']])el('p',(v.achievements?.[key]?'✓ ':'🔒 ')+name,a);title(p,'Помощь');const f=panel(p);el('p','Нашёл ошибку? Напиши, что произошло и в каком разделе.',f);const t=el('textarea',undefined,f);t.maxLength=1000;t.rows=4;t.placeholder='Опиши ошибку';t.style.cssText='width:100%;padding:12px;background:#171820;color:white;border:1px solid #555;border-radius:12px';b(f,'Отправить разработчику',()=>{if(t.value.trim().length<5){msg('Добавь подробности');return}call('v3_report',{message:t.value})});b(p,'Обновить события',()=>call('v3_state'),'alt')}
-function wallet(p){const w=el('div',undefined,p,'wallet');const a=panel(w);el('div','БАЛАНС',a,'eyebrow');el('div',money(state.cash),a,'amount accent');const q=panel(w);el('div','УРОВЕНЬ '+(1+Math.floor(state.xp/100)),q,'eyebrow');el('div',state.xp+' XP',q,'amount');const m=el('div',undefined,q,'meter');el('i',undefined,m).style.width=(state.xp%100)+'%'}
+function wallet(p){const w=el('div',undefined,p,'wallet');const a=panel(w);el('div','БАЛАНС',a,'eyebrow');el('div',money(state.cash),a,'amount accent');const q=panel(w);el('div','ОПЫТ · ВНЕ РЕЙТИНГА',q,'eyebrow');el('div',state.xp+' XP',q,'amount');const m=el('div',undefined,q,'meter');el('i',undefined,m).style.width=(state.xp%100)+'%'}
 function remaining(){return Math.max(0,Math.ceil((Date.parse(state.nextJob||'')-Date.now())/1000)||0)}
 function tileArt(p,x){if(['rink','cocoa'].includes(x.id))art(p,x.id==='rink'?7:6);else art(p,['coffee','garage','studio','courier'].indexOf(x.id),'shops')}
 function tile(p,x,action){const t=panel(p,'tile '+x.c);const top=el('div',undefined,t);if(tab==='business'||tab==='work')tileArt(top,x);else el('div',x.icon,top,'symbol');const info=t.parentElement.classList.contains('stack')?t:top;el('h3',x.title,info);el('p',x.desc,info);action(t)}
 function share(){if(!state.inboxEnabled){msg('Сначала включи приём комплиментов');return}tg.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(state.shareLink)+'&text='+encodeURIComponent('Отправь мне анонимный комплимент в LIVE CITY!'))}
 function render(){if(!state)return;clearInterval(clock);const p=$('screen');p.replaceChildren();const nav=$('nav');nav.replaceChildren();
-shortcuts(nav,[['home','Город'],['play','Игры'],['events','Кубок'],['shop','Авто'],['more','Меню']],'dock');
-if(tab==='lights')lights.screen(p);if(tab==='more'){title(p,'Куда идём?');shortcuts(p,[['work','Работа'],['business','Бизнес'],['rank','Рейтинг'],['profile','Профиль'],['social','Общение'],['events','События'],['play','Игры'],['shop','Автосалон']],'choices')}
-if(tab==='home'){wallet(p);lights.card(p);maxCard(p);cityMap(p);cup(p,false);activitySummary(p);arcadeCard(p);goals(p)}
+shortcuts(nav,[['home','Город'],['work','Карьера'],['rank','Рейтинг'],['play','Игры'],['more','Меню']],'dock');
+if(tab==='lights')lights.screen(p);if(tab==='more'){title(p,'Куда идём?');shortcuts(p,[['work','Работа'],['business','Бизнес'],['rank','Рейтинг'],['profile','Профиль'],['social','Общение'],['events','События'],['play','Игры'],['shop','Автосалон'],['estate','Жильё'],['market','Торги'],['office','Компании'],['hall','Мэрия']],'choices')}
+if(lifeUI.pages.includes(tab))lifeUI.screen(p);
 if(tab==='play')playScreen(p);if(tab==='events')v3Screen(p);
-if(tab==='work'){title(p,'Работа');wallet(p);const quick=panel(p,'activity-banner');el('h3','Не жди следующей смены',quick);el('p','Доставляй заказы и проходи мини-игры прямо сейчас.',quick);b(quick,'К заданиям',()=>go('play'));const timing=panel(p);el('div','СМЕНА / 10 МИНУТ МЕЖДУ СМЕНАМИ',timing,'eyebrow');const out=el('h3','',timing);out.style.marginTop='9px';const g=el('div',undefined,p,'stack');g.style.marginTop='14px';const buttons=[];jobs.forEach(x=>tile(g,x,t=>{const a=b(t,'Выйти на смену · +'+money(x.value),()=>call('city_job',{job:x.id}));buttons.push(a)}));const tick=()=>{const r=remaining();out.textContent=r?'Следующая смена через '+Math.floor(r/60)+':'+String(r%60).padStart(2,'0'):'Можно выходить на смену';buttons.forEach(x=>x.disabled=r>0)};tick();clock=setInterval(tick,1000)}
-if(tab==='business'){title(p,'Мой бизнес');wallet(p);const list=state.businesses||[];const total=list.reduce((s,x)=>s+x.earned,0);const hero=panel(p,'green');el('div','НАКОПЛЕННЫЙ ДОХОД',hero,'eyebrow');el('div',money(total),hero,'amount accent');el('p','Доход начисляется за полные часы, максимум за 24 часа.',hero);const g=el('div',undefined,p,'stack');g.style.marginTop='14px';for(const x of businesses){const own=list.find(v=>v.kind===x.id);tile(g,{...x,desc:own?'Уровень '+own.level+' / 5 · '+money(x.rate*own.level)+' в час':money(x.rate)+' в час'},t=>{if(!own){const a=b(t,'Открыть · '+money(x.value),()=>call('biz_buy',{kind:x.id}));a.disabled=state.cash<x.value;}else{const a=b(t,'Забрать '+money(own.earned),()=>call('biz_collect',{kind:x.id}));a.disabled=!own.earned;const u=b(t,own.level===5?'Максимальный уровень':'Улучшить · '+money(x.value*own.level),()=>call('biz_upgrade',{kind:x.id}),'alt');u.disabled=own.level===5||state.cash+own.earned<x.value*own.level;}})}b(p,'Обновить доход',()=>call('biz_state'),'alt')}
-if(tab==='shop'){title(p,'Автосалон');wallet(p);const g=el('div',undefined,p,'stack');for(const x of carModels){const owned=(state.cars||[]).find(v=>v.model===x.id);const a=panel(g,'car-card');carArt(a,x);const row=el('div',undefined,a,'row');el('h3',x.title,row);el('span',owned?'В ГАРАЖЕ':money(x.value),row,'tag');el('p','Скорость '+(x.speed+(owned?.tune||0)*5)+' · Тюнинг '+(owned?.tune||0)+'/5',a);if(!owned){const buy=b(a,'Купить · '+money(x.value),()=>call('auto_buy',{model:x.id,metric:rankMetric}));buy.disabled=state.cash<x.value;}else{const cost=Math.floor(x.value*(owned.tune+1)/4);const tune=b(a,owned.tune===5?'Максимальный тюнинг':'Тюнинг · '+money(cost),()=>call('auto_tune',{model:x.id,metric:rankMetric}),'alt');tune.disabled=owned.tune===5||state.cash<cost;const race=b(a,'Тренировка на закрытой трассе',()=>beginRace(x));race.disabled=Date.parse(state.race?.nextRace||'')>Date.now();}}title(p,'Недвижимость и коллекция');const old=el('div',undefined,p,'grid');items.forEach(x=>tile(old,x,t=>{const owned=state.assets.includes(x.id);const a=b(t,owned?'В коллекции ✓':money(x.value),()=>call('city_buy',{item:x.id}));a.disabled=owned||state.cash<x.value}));el('p','Заезды пока одиночные: результат зависит от скорости и тюнинга. Не реальные гонки между игроками.',p,'note');b(p,'Обновить гараж',()=>call('auto_state',{metric:rankMetric}),'alt')}
-if(tab==='rank'){title(p,'Легенды города');const prof=panel(p,'purple');el('h3',state.rankingEnabled?'Ты в рейтинге':'Вступи в рейтинг',prof);el('p','Публично отображается только игровой ник. Не используй настоящее имя.',prof);const field=el('input',undefined,prof);field.value=state.nickname||'';field.placeholder='Твой ник';field.maxLength=18;field.style.cssText='width:100%;padding:13px;border-radius:12px;background:#171820;color:white;border:1px solid #555';b(prof,'Сохранить ник и участвовать',()=>call('auto_profile',{nickname:field.value,enabled:true,metric:rankMetric}));if(state.rankingEnabled)b(prof,'Скрыть меня из рейтинга',()=>call('auto_profile',{nickname:state.nickname,enabled:false,metric:rankMetric}),'alt');const filters=el('div',undefined,p,'rank-filters');for(const [id,label] of metrics)b(filters,label,()=>{rankMetric=id;call('auto_rank',{metric:id})},rankMetric===id?'':'alt');const rows=state.leaderboard||[];podium(p,rows);if(!rows.length)el('p','Пока нет участников. Стань первым!',panel(p));for(const x of rows.slice(3)){const a=panel(p,x.is_me?'green':'');a.style.marginTop='8px';const row=el('div',undefined,a,'row');el('strong',x.position===1?'🥇':x.position===2?'🥈':x.position===3?'🥉':'#'+x.position,row);el('strong',x.nickname+(x.is_me?' · ты':''),row);el('span',(['xp','wins'].includes(state.metric)?String(x.score):money(x.score))+(state.metric==='business'?'/ч':''),row,'tag');}b(p,'Обновить рейтинг',()=>call('auto_rank',{metric:rankMetric}),'alt')}
+
+if(tab==='business'){title(p,'Мой бизнес');wallet(p);b(p,'Нанять сотрудников',()=>go('office'),'alt');const list=state.businesses||[];const total=list.reduce((s,x)=>s+x.earned,0);const hero=panel(p,'green');el('div','НАКОПЛЕННЫЙ ДОХОД',hero,'eyebrow');el('div',money(total),hero,'amount accent');el('p','Доход начисляется за полные часы, максимум за 24 часа.',hero);const g=el('div',undefined,p,'stack');g.style.marginTop='14px';for(const x of businesses){const own=list.find(v=>v.kind===x.id);tile(g,{...x,desc:own?'Уровень '+own.level+' / 5 · '+money(x.rate*own.level)+' в час':money(x.rate)+' в час'},t=>{if(!own){const a=b(t,'Открыть · '+money(x.value),()=>call('biz_buy',{kind:x.id}));a.disabled=state.cash<x.value;}else{const a=b(t,'Забрать '+money(own.earned),()=>call('biz_collect',{kind:x.id}));a.disabled=!own.earned;const u=b(t,own.level===5?'Максимальный уровень':'Улучшить · '+money(x.value*own.level),()=>call('biz_upgrade',{kind:x.id}),'alt');u.disabled=own.level===5||state.cash+own.earned<x.value*own.level;}})}b(p,'Обновить доход',()=>call('biz_state'),'alt')}
+if(tab==='shop'){title(p,'Автосалон');wallet(p);b(p,'Торги между игроками',()=>go('market'),'alt');const g=el('div',undefined,p,'stack');for(const x of carModels){const owned=(state.cars||[]).find(v=>v.model===x.id);const a=panel(g,'car-card');carArt(a,x);const row=el('div',undefined,a,'row');el('h3',x.title,row);el('span',owned?'В ГАРАЖЕ':money(x.value),row,'tag');el('p','Скорость '+(x.speed+(owned?.tune||0)*5)+' · Тюнинг '+(owned?.tune||0)+'/5',a);if(!owned){const buy=b(a,'Купить · '+money(x.value),()=>call('auto_buy',{model:x.id,metric:rankMetric}));buy.disabled=state.cash<x.value;}else{const cost=Math.floor(x.value*(owned.tune+1)/4);const tune=b(a,owned.tune===5?'Максимальный тюнинг':'Тюнинг · '+money(cost),()=>call('auto_tune',{model:x.id,metric:rankMetric}),'alt');tune.disabled=owned.tune===5||state.cash<cost;const race=b(a,'Тренировка на закрытой трассе',()=>beginRace(x));race.disabled=Date.parse(state.race?.nextRace||'')>Date.now();}}title(p,'Недвижимость и коллекция');const old=el('div',undefined,p,'grid');items.forEach(x=>tile(old,x,t=>{const owned=state.assets.includes(x.id);const a=b(t,owned?'В коллекции ✓':money(x.value),()=>call('city_buy',{item:x.id}));a.disabled=owned||state.cash<x.value}));el('p','Заезды пока одиночные: результат зависит от скорости и тюнинга. Не реальные гонки между игроками.',p,'note');b(p,'Обновить гараж',()=>call('auto_state',{metric:rankMetric}),'alt')}
+if(tab==='rank'&&state.life){const prof=panel(p,'purple');p.insertBefore(prof,p.lastElementChild);el('h3',state.rankingEnabled?'Ты в рейтинге':'Вступи в рейтинг',prof);el('p','В таблице видны ник и состояние, в ленте — игровые достижения. Используй псевдоним.',prof);const field=el('input',undefined,prof);field.value=state.nickname||'';field.placeholder='Твой ник';field.maxLength=18;field.style.cssText='width:100%;padding:13px;border-radius:12px;background:#171820;color:white;border:1px solid #555';b(prof,'Сохранить ник и участвовать',()=>call('auto_profile',{nickname:field.value,enabled:true,metric:rankMetric}));if(state.rankingEnabled)b(prof,'Скрыть меня из рейтинга',()=>call('auto_profile',{nickname:state.nickname,enabled:false,metric:rankMetric}),'alt');}
 if(tab==='social'){title(p,'Комплименты');if(state.destination){const s=panel(p,'purple');el('h3','Ты по ссылке друга',s);el('p','Выбери одно доброе сообщение. Имя отправителя не показывается получателю.',s);Object.entries(notes).forEach(([kind,label])=>b(s,label,()=>call('city_send',{kind}),'alt'))}const a=panel(p,'purple');a.style.marginTop='12px';el('h3','Твой личный ящик',a);el('p',state.inboxEnabled?'Приём открыт. Поделись ссылкой с друзьями.':'Включи приём, если хочешь получать сообщения.',a);b(a,state.inboxEnabled?'Поделиться ссылкой':'Включить приём',()=>state.inboxEnabled?share():call('city_inbox',{enabled:true}));if(state.inboxEnabled)b(a,'Выключить приём',()=>call('city_inbox',{enabled:false}),'alt');title(p,'Входящие · '+state.notes.length);const g=el('div',undefined,p,'stack');if(!state.notes.length)el('p','Пока нет комплиментов.',panel(g));state.notes.forEach(n=>{const c=panel(g);el('div','АНОНИМНО',c,'eyebrow');el('h3',notes[n.kind]||'Комплимент',c);const x=el('div',undefined,c,'actions');b(x,'Скрыть',()=>call('city_hide',{id:n.id}),'alt');b(x,'Блокировать',()=>call('city_block',{id:n.id}),'alt');b(x,'Жалоба',()=>call('city_report',{id:n.id}),'alt')});el('p','Только готовые доброжелательные сообщения. Отправители не видны получателям, но сервер хранит их ID для защиты от злоупотреблений.',p,'note');b(p,'Обновить',()=>call('city_state'),'alt')}
-if(tab==='profile'){title(p,'Твой персонаж');wallet(p);const a=panel(p);el('div','КОЛЛЕКЦИЯ',a,'eyebrow');el('div',state.assets.length+' / '+items.length,a,'amount');el('p','Покупки пока коллекционные и не дают пассивного дохода.',a);title(p,'Моё имущество');const g=el('div',undefined,p,'grid');items.filter(x=>state.assets.includes(x.id)).forEach(x=>tile(g,x,t=>el('span','ПРИОБРЕТЕНО',t,'tag')));if(!state.assets.length){el('p','Начни с первой покупки.',p);b(p,'В магазин',()=>go('shop'))}b(p,'Обновить профиль',()=>call('city_state'),'alt')}
+if(tab==='profile'){title(p,'Твой персонаж');wallet(p);const a=panel(p);el('div','КОЛЛЕКЦИЯ',a,'eyebrow');el('div',state.assets.length+' / '+items.length,a,'amount');el('p','Коллекция входит в состояние. Велосипед открывает работу курьером и повышает доход от доставок.',a);title(p,'Моё имущество');const g=el('div',undefined,p,'grid');items.filter(x=>state.assets.includes(x.id)).forEach(x=>tile(g,x,t=>el('span','ПРИОБРЕТЕНО',t,'tag')));if(!state.assets.length){el('p','Начни с первой покупки.',p);b(p,'В магазин',()=>go('shop'))}b(p,'Обновить профиль',()=>call('city_state'),'alt')}
 }
 const lights=(()=>{
  const names=['Центр','Заборье','Ногинка','Ивановские Дворики','Красный Текстильщик'];
@@ -477,5 +497,150 @@ const lights=(()=>{
  }
  return {card,screen}
 })();
-$('check').onclick=()=>call('auto_state');if(tg?.initData){introSplash();call('auto_state');}
+const lifeUI=(()=>{
+ const jobs2=['Дворник','Курьер','Таксист','Менеджер','Директор','Предприниматель'];
+ const flats=[['room','Комната · Ногинка',1800],['flat','Однушка · Заборье',6500],['duplex','Двушка · Ивановские Дворики',18000],['center','Квартира · Центр',45000],['villa','Особняк · За городом',110000]];
+ const pages=['home','work','rank','estate','market','office','hall'];
+ const act=(op,extra={})=>call('city_state',{mode:'life2',op,...extra});
+ function box(p,t,sub){const h=panel(p,'life');el('h3',t,h);if(sub)el('p',sub,h);return h}
+ function row(h,t,v,mine){let r=el('div',undefined,h,'ledger'+(mine?' yours':''));el('span',t,r);el('strong',v,r)}
+ function link(p,t,to,alt=true){return b(p,t,()=>go(to),alt?'alt':'')}
+ function check(p,t,fn){return b(p,t,e=>{let a=e.currentTarget;a.textContent='Подтвердить · '+t;a.onclick=()=>{a.disabled=true;fn()};setTimeout(()=>{if(a.isConnected&&!a.disabled)render()},5500)},'alt')}
+ function map(p,x){
+ const hour=(new Date().getUTCHours()+3)%24,night=hour<8||hour>=17;
+ const m=el('div',undefined,p,'skyline');let art='';
+ function tower(x,y,w,h,tone){
+ let s='<g transform="translate('+x+' '+y+')"><rect width="'+w+'" height="'+h+'" fill="'+tone+'"/><path fill="#101d3c" opacity=".6" d="M0 0h9v'+h+'H0z"/><path stroke="#e0f6ff" stroke-width="4" d="M0 0h'+w+'"/>';
+ for(let a=13;a<w-3;a+=9)for(let y=9;y<h-5;y+=11)s+='<rect x="'+a+'" y="'+y+'" width="5" height="6" rx="1" fill="'+((a+y+x)%7<3?'#ffe397':'#172948')+'"/>';
+ return s+'</g>'
+ }
+ for(let i=0;i<17;i++){let h=32+(i*29)%44;art+=tower(i*23,128-h,26,h,'#4c6288')}
+ art+='<path fill="#c6def2" d="M0 121Q130 109 360 125V255H0Z"/><path stroke="#263956" stroke-width="27" d="M-5 161H365M160 114L206 265"/><path stroke="#bed2da" stroke-dasharray="10 8" d="M0 161H360M160 114L206 265"/>';
+ [[13,63,59,75],[72,94,46,44],[226,49,42,90],[269,77,73,62],[12,196,98,51],[110,174,49,73],[244,177,71,68],[315,201,45,46]].forEach((a,i)=>art+=tower(...a,['#3d6998','#a85a50','#41688b','#446284'][i%4]));
+ art+='<path fill="#faf2df" d="M130 131V81H139V60H146V40H152V60H159V81H168V131Z"/><path fill="#183655" d="M140 60L149 36L158 60ZM142 127V109Q149 95 156 109V127Z"/><circle cx="149" cy="79" r="8" fill="#ffc966"/>';
+ for(let i of [7,83,125,203,222,347,171,234,322])art+='<path fill="#25625d" stroke="#e8ffff" stroke-width="2" d="M'+i+' '+(i%2?109:205)+'l-10 29h20z"/>';
+ for(let i=0;i<2;i++)art+='<g class="drive d'+i+'"><rect y="'+(i?163:150)+'" width="23" height="9" rx="3" fill="'+(i?'#fb7048':'#d6ff4b')+'"/><rect x="5" y="'+(i?164:151)+'" width="12" height="7" rx="2" fill="#1e3752"/></g>';
+ m.innerHTML='<svg viewBox="0 0 360 250" aria-hidden="true"><defs><linearGradient id="heaven" x2="0" y2="1"><stop stop-color="'+(night?'#11183b':'#306abb')+'"/><stop offset="1" stop-color="'+(night?'#b36897':'#ffd09d')+'"/></linearGradient></defs><rect width="360" height="153" fill="url(#heaven)"/><circle cx="302" cy="33" r="17" fill="#fff3ba"/>'+art+'<g class="flakes">'+Array.from({length:64},(_,i)=>'<circle cx="'+i*47%360+'" cy="'+(i*73%300-50)+'" r="1.3" fill="white"/>').join('')+'</g></svg>';
+ for(const [t,to,left,top] of [['Работа','work',19,37],['Мэрия','hall',47,17],['Жильё','estate',79,37],['Бизнес','business',23,82],['Торги','market',77,82]]){
+ const z=link(m,t,to);z.style.left=left+'%';z.style.top=top+'%'}
+ }
+ function shift(h,x){
+ const btn=b(h,'',()=>act('shift'));
+ const tick=()=>{const n=remaining();btn.disabled=n>0;btn.textContent=n?'Смена через '+Math.floor(n/60)+':'+String(n%60).padStart(2,'0'):'Отработать смену  +'+money(x.wage)};
+ tick();clock=setInterval(tick,1000)
+ }
+ function route(x){
+ const bike=state.assets.includes('bike'),car=x.garage.length||state.assets.includes('car');
+ return [[1,bike,'Курьер','Велосипед','shop',600],[4,car,'Таксист','Автомобиль','shop',1100],[8,x.diploma,'Менеджер','Диплом','work',1500],[14,x.firms,'Директор','Открытый бизнес','business',900],[25,x.firms&&x.homes.length,'Предприниматель','Бизнес и жильё',x.firms?'estate':'business',x.firms?1800:900]]
+ }
+ function gap(x){return !x.place?'Включи участие, чтобы увидеть своё место':x.gap?'До обгона '+x.ahead+' нужно ещё '+money(x.gap):'Ты на первом месте по состоянию'}
+ function screen(p){
+ const x=state.life;
+ if(!x){const h=box(p,'Серпухов','Загружаем состояние города…');b(h,'Обновить',()=>act('view'),'alt');return}
+ if(tab==='home'){
+ const head=el('div',undefined,p,'identity');
+ el('div',(state.nickname||'Я')[0].toUpperCase(),head,'portrait');
+ const a=el('div',undefined,head);el('strong',state.nickname||'Житель Серпухова',a);el('div',jobs2[x.grade]+' · '+x.shifts+' смен',a,'note');
+ const z=link(head,x.place?'№ '+x.place:'Рейтинг','rank');z.className='place';
+ map(p,x);
+ const h=panel(p,'life overview');row(h,'На руках',money(state.cash));row(h,'Состояние',money(x.total),true);
+ el('p',gap(x),h);shift(h,x);
+ const next=route(x)[x.grade];
+ if(next){
+ const [n,ok,name,need,to,cost]=next;let q=box(p,'Следующая цель · '+name,Math.min(x.shifts,n)+' из '+n+' смен  ·  '+need+(ok?' ✓':' · от '+money(cost)));
+ progressBar(q,Math.min(n,x.shifts),n);
+ if(!ok&&to==='shop'&&cost===600)b(q,state.cash>=600?'Купить велосипед · 600 ₵':'Заработать ещё '+money(600-state.cash),()=>state.cash>=600?call('city_buy',{item:'bike'}):go('play'),'alt');
+ else link(q,ok?'Карьерная лестница':state.cash<cost?'Заработать ещё '+money(cost-state.cash):'Перейти к цели',ok?'work':state.cash<cost?'play':to)
+ }else link(h,'Управлять компанией','office');
+ const event=box(p,'Сегодня в городе',['Снегопад','Пик доставок','Спрос на такси','Деловой форум','День бизнеса'][x.event]+' · +150 ₵ за смену для профессии «'+jobs2[x.event]+'»'+(x.event===0?' и предпринимателей':'')+'. Бонус уже в зарплате.');
+ const income=x.homes.reduce((s,v)=>s+v.earned,0),biz=(state.businesses||[]).reduce((s,v)=>s+v.earned,0);
+ if(income)link(event,'Аренда · '+money(income),'estate',false);
+ if(biz)link(event,'Доход компаний · '+money(biz),'business',false);
+ link(event,'Вакансии · '+x.vacancies.length+'   /   Моя компания','office');
+ link(event,'Кубок районов и подарки','events');
+ const f=box(p,'Городская лента',x.feed.length?'':'Здесь появятся сделки и достижения участников рейтинга.');
+ for(let y of x.feed)el('p',new Date(y.stamp).toLocaleString('ru-RU',{timeZone:'Europe/Moscow',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+' · '+y.nick+' '+y.note,f);
+ link(f,'Гараж и транспорт','shop');lights.card(p);maxCard(p);return
+ }
+ const banner=box(p,({rank:'Состояние игроков',estate:'Недвижимость',market:'Аукцион',office:'Компании',hall:'Мэрия',work:'Карьера'})[tab]);
+ row(banner,'На руках',money(state.cash));
+ if(tab==='rank'){
+ row(banner,x.place?'Твоё место · № '+x.place:'Вне таблицы',money(x.total),true);el('p',gap(x),banner);
+ for(let [t,v] of [['Транспорт с тюнингом',x.cars],['Бизнес с улучшениями',x.firms],['Жильё с ремонтом',x.houses],['Коллекция',x.collection],['На торгах',x.deposit]])row(banner,t,money(v));
+ el('p','Состояние = деньги на руках + транспорт + бизнес + жильё + коллекция + ставки. Имущество считаем по цене магазина с улучшениями. На торгах цена сделки может отличаться. Обучение — расход. Опыт и очки района в сумму не входят.',banner);
+ const list=box(p,'Лидеры города','При равных суммах место общее.');
+ if(!x.board.length)el('p','Пока нет участников.',list);
+ x.board.forEach(y=>row(list,'№ '+y.pos+'  '+y.nick+(y.me?' · ты':''),money(y.total),y.me));
+ b(list,'Обновить',()=>act('view'),'alt');return
+ }
+ if(tab==='work'){
+ row(banner,jobs2[x.grade],money(x.wage)+' / смена',true);shift(banner,x);
+ el('p','Смена раз в 10 минут. Стаж начинается с обновления. Должность меняется автоматически по стажу и имуществу. Бонусы включены в зарплату.',banner);
+ if(x.boss)el('p','Компания '+x.boss+' · +75 ₵ за смену',banner);
+ link(banner,'Компании и вакансии','office');link(banner,'Доставки и мини-игры','play');
+ route(x).forEach(([n,ok,name,need,to,cost],i)=>{
+ const h=box(p,name+' · '+money([350,500,700,1000,1500][i]),Math.min(n,x.shifts)+'/'+n+' смен · '+need+(ok?' ✓':''));
+ if(!ok&&i===2)check(h,'Учёба · 1 500 ₵',()=>act('degree')).disabled=state.cash<1500;
+ else if(!ok)link(h,need+' · от '+money(cost),to)
+ });return
+ }
+ if(tab==='estate'){
+ el('p','Аренда начисляется автоматически за полные часы, максимум за сутки. Ремонт стоит половину цены жилья и сразу собирает доход. Отсчёт часа начнётся заново.',banner);
+ link(banner,'Посмотреть торги','market');
+ for(let [k,t,v] of flats){
+ const y=x.homes.find(o=>o.k===k),h=box(p,t);row(h,y?'Уровень '+y.lvl:money(v),money(v/100*(y?.lvl||1))+'/ч',true);
+ if(!y)check(h,'Купить · '+money(v),()=>act('buy',{asset:k})).disabled=state.cash<v;
+ else if(x.lots.some(l=>l.own&&l.k===k))link(h,'На торгах','market');
+ else{b(h,'Собрать · '+money(y.earned),()=>act('rent',{asset:k})).disabled=!y.earned;
+ if(y.lvl<3)check(h,'Ремонт · '+money(v/2),()=>act('improve',{asset:k})).disabled=state.cash+y.earned<v/2}
+ }return
+ }
+ if(!state.rankingEnabled)link(banner,'Включить публичный ник','rank');
+ if(tab==='office'){
+ el('p','Работник получает дополнительно 75 ₵ за смену, владелец — 50 ₵. Оба бонуса платит город. Сотрудничество можно прекратить в любой момент.',banner);
+ if(x.firms){row(banner,'Сотрудники',x.crew);b(banner,x.hiring?'Закрыть набор':'Открыть набор',()=>act('hire'));if(x.fees)b(banner,'Забрать '+money(x.fees),()=>act('fees'))}else link(banner,'Открыть бизнес','business');
+ if(x.employed){const h=box(p,x.boss?'Работаешь у '+x.boss:'Набор приостановлен');b(h,'Уйти',()=>act('leave'),'alt')}
+ const v=box(p,'Открытые вакансии',x.vacancies.length?'Можно работать в одной компании.':'Вакансий пока нет.');
+ x.vacancies.filter(n=>n!==x.boss).forEach(n=>check(v,'Устроиться к '+n,()=>act('join',{nick:n})));return
+ }
+ if(tab==='hall'){
+ el('p','Мэр недели · '+(x.Mayor||'нет публичного победителя')+'. '+(['Бонус пока не выбран','Всем +50 ₵ за смену','Первые три профессии +100 ₵ за смену'][x.perk||0]),banner);
+ if(x.mine&&!x.perk)for(let i of [1,2])check(banner,i===1?'Всем +50 ₵':'Новичкам +100 ₵',()=>act('perk',{perk:i}));
+ const h=box(p,'Выборы на следующую неделю','Одна смена даёт право голоса, три — право выдвинуться с публичным ником. Голосовать за себя нельзя. Итоги в понедельник в 00:00 МСК. При равенстве голосов побеждает первый подавший заявку. Мэр получает 2 000 ₵ при выборе бонуса.');
+ if(!x.running)b(h,'Выдвинуться',()=>act('run')).disabled=x.shifts<3||!state.rankingEnabled;
+ if(x.voted)el('p','Голос учтён',h);
+ for(let y of x.poll){row(h,y.nick,y.votes);if(!x.voted&&!y.me&&x.shifts)check(h,'Голос за '+y.nick,()=>act('vote',{nick:y.nick}))}return
+ }
+ if(tab==='market'){
+ el('p','Торги идут час. Старт — 80% стоимости с улучшениями. Ставка резервируется и возвращается, если её перебили. После срока нажми «Завершить» для расчёта. Без ставок имущество остаётся у продавца. Перед продажей собери аренду, при передаче она обнулится.',banner);
+ b(banner,'Обновить торги',()=>act('view'),'alt');
+ if(!x.lots.length)el('p','Открытых лотов пока нет.',banner);
+ const describe=k=>flats.find(f=>f[0]===k)?.[1]||carModels.find(c=>c.id===k)?.title||k;
+ for(let l of x.lots){
+ const h=box(p,describe(l.k)+' · '+(flats.some(f=>f[0]===l.k)?'ур. ':'тюнинг ')+l.lvl,l.done?'Время вышло':'До '+new Date(l.ends).toLocaleTimeString('ru-RU',{timeZone:'Europe/Moscow'})+' МСК');
+ row(h,l.own?'Твой лот':l.leading?'Ты лидируешь':l.bid?'Ставка':'Старт',money(l.val));
+ if(l.done)b(h,'Завершить',()=>act('settle',{lot:l.id}));
+ else if(l.own&&!l.bid)b(h,'Отменить',()=>act('cancel',{lot:l.id}),'alt');
+ else if(!l.own&&!l.leading&&![...x.homes,...x.garage].some(y=>y.k===l.k))check(h,'Ставка '+money(l.ask),()=>act('bid',{lot:l.id,amount:l.ask})).disabled=state.cash<l.ask||!state.rankingEnabled
+ }
+ const h=box(p,'Выставить имущество','Снять объект с продажи можно только до первой ставки.');
+ for(let {k,lvl} of [...x.homes,...x.garage]){
+ if(x.lots.some(l=>l.k===k&&l.own))continue;
+ const flat=flats.find(f=>f[0]===k),v=flat?flat[2]*(lvl+1)/2:carModels.find(c=>c.id===k).value*(1+lvl*(lvl+1)/8);
+ check(h,describe(k)+' · от '+money(Math.floor(v*.8)),()=>act('list',{asset:k})).disabled=!state.rankingEnabled
+ }
+ link(h,'К жилью','estate');link(h,'В автосалон','shop')
+ }
+ }
+ function preview(){
+ const p=$('preview');if(!p||tg?.initData)return;
+ map(p);const hint=box(p,'Карта города · обзор','Нажми на здание, чтобы узнать, что внутри.');
+ const descriptions=['Отработай смену за 250 ₵. После первой смены купи велосипед и стань курьером.','Отработай три смены и выдвигайся на выборы. Победитель выбирает бонус для всего города.','Комната на Ногинке стоит 1 800 ₵ и приносит 18 ₵ за час.','Открой кофейню за 900 ₵ и нанимай других игроков.','Покупай машины и квартиры у игроков. Аукцион длится час.'];
+ p.querySelectorAll('.skyline button').forEach((btn,i)=>btn.onclick=()=>{hint.replaceChildren();el('h3',btn.textContent,hint);el('p',descriptions[i],hint)});
+ const launch=el('a','Играть в Telegram',p,'cta');launch.href='https://t.me/serpuhov_live_bot?startapp'
+ }
+ return {pages,screen,act,preview}
+})();
+lifeUI.preview();$('check').onclick=()=>call('auto_state');if(tg?.initData){introSplash();call('auto_state');}
 </script></body></html>
+
