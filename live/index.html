@@ -71,7 +71,57 @@ button.spot.alt{position:absolute;transform:translate(-50%,-50%);padding:0;width
 .flakes{animation:snowfall2 5s linear infinite}
 @keyframes snowfall2{from{transform:translateY(-15px);opacity:0}40%{opacity:.9}to{transform:translateY(50px);opacity:0}}
 @media(prefers-reduced-motion:reduce){.skyline .drive,.skyline .d1,.flakes{animation:none}}
-</style></head><body><main><header><div><div class="brand">LIVE<span>CITY</span></div><div class="eyebrow" style="margin-top:6px">СЕРПУХОВ</div></div><div class="row"><div class="audio-bar"><button id="music" data-music class="alt sound-toggle">♫ Вкл</button><button id="sound" class="alt sound-toggle" aria-label="Звуковые эффекты">Эффекты ×</button><input id="volume" type="range" min="0" max="100" step="1" aria-label="Громкость музыки"></div><span class="chip">4.0</span></div></header><div id="status" class="status hide" role="status"></div><section id="gate"><div class="hero"><div class="eyebrow accent">ВТОРАЯ ЖИЗНЬ В СЕРПУХОВЕ</div><h1>Начни<br>с <span class="accent">нуля.</span></h1><p>LIVE CITY 2.0 · Выбери профессию, купи жильё и стань мэром Серпухова.</p></div><div id="preview"></div><div class="panel intro"><h2>Вход в город</h2><p>Эксклюзивно для подписчиков «Мой Серпухов».</p><a class="cta" href="https://t.me/moi_serpuhov">Подписаться</a><button class="alt" id="check">Проверить подписку</button><p class="note">Запускай игру через @serpuhov_live_bot.</p></div></section><section id="app" class="hide"><div id="screen"></div></section><footer>LIVE CITY · Игровые деньги не имеют реальной стоимости.</footer></main><nav id="nav" class="nav hide" aria-label="Навигация"></nav><script>
+#gate>.hero{display:none}
+#preview .skyline,#screen .skyline{background:linear-gradient(#00102822,#03132a44),var(--town) center/cover}
+.skyline svg{opacity:0}
+#preview .skyline button,#screen .skyline button{background:#07162be8;color:white;border:1px solid #ffc68099;box-shadow:0 6px 16px #04163580}
+.lcCover,#lcStory{position:relative;isolation:isolate;overflow:hidden;color:#f6fbff;background:#06101e;font-family:Arial,sans-serif}
+.lcCover{border-radius:23px;margin:0 0 16px;border:1px solid #91c9ef44;padding:20px;display:flex;flex-direction:column;justify-content:end;min-height:clamp(285px,42svh,410px)}
+.lcScene,.lcSnow,.lcShade{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.lcScene{background:var(--town) center/cover;filter:saturate(1.3);animation:lcPan 25s ease-in-out infinite alternate}
+.lcShade{background:linear-gradient(180deg,#03102788,transparent 28%,#06122818 40%,#041022ee 82%,#06101e)}
+.lcSnow{background-image:radial-gradient(circle,#fff 1px,transparent 1.6px),radial-gradient(circle,#ffffffb3 .7px,transparent 1.5px),radial-gradient(circle,#fff9 1.7px,transparent 2.4px);background-size:61px 97px,37px 63px,123px 181px;animation:lcFall 10s linear infinite}
+@keyframes lcPan{to{transform:scale(1.14) translate(-3%,2%)}}
+@keyframes lcFall{to{background-position:61px 194px,-37px 189px,123px 362px}}
+.lcK{font:700 11px/1.5 monospace;letter-spacing:1.55px;color:#ffdc95;text-transform:uppercase}
+.lcCover .lcK{margin-bottom:auto;text-shadow:0 2px 6px #000}
+.lcCover h2,#lcStory h2{color:white;font:bold clamp(28px,7vw,39px)/1 Arial;letter-spacing:-1.3px;margin:12px 0;text-shadow:0 3px 20px #0008}
+.lcCover h2{font-weight:1000;font-style:italic;line-height:.91;letter-spacing:-2px;font-size:clamp(37px,10vw,54px);margin-top:72px}
+.lcCover p,#lcStory p{font:normal 16px/1.42 Arial;color:#e0eaf8;margin:7px 0 12px}
+#lcStory{position:fixed;inset:0;margin:auto;max-width:620px;width:100%;height:100%;z-index:9999;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;padding: max(14px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom));box-shadow:0 0 0 100vw #010815ee}
+#lcStory .lcScene{background-position:var(--focus,50%) center}
+#lcStory .lcShade{background:linear-gradient(#030c1ecf,transparent 24%,#04102066 38%,#06101ef5 64%,#06101e)}
+#lcStory .lcStoryBody{margin-top:auto;padding-top:100px;position:relative}
+.lcStoryBody:before{content:'';position:absolute;inset:0 -18px -18px;z-index:-1;background:linear-gradient(transparent,#051122eb 110px,#06101e)}
+#lcStory .lcTop{display:flex;align-items:center;gap:12px;justify-content:space-between}
+#lcStory button,.lcCover button{min-height:46px;font-size:16px;margin:8px 0 0;touch-action:manipulation}
+#lcStory button.alt{color:#e6f4ff;background:#15283e;border:1px solid #45617c}
+#lcStory .lcTop button{width:auto;margin:0;min-width:46px;padding:8px 12px}
+#lcStory small{display:block;color:#abc0d5;font:13px/1.4 Arial;margin:12px 0 0}
+#lcStory input{width:100%;height:38px;accent-color:#ffc673;touch-action:pan-y}
+#lcStory .lcStrip{display:flex;gap:6px;margin:8px 0}
+#lcStory .lcStrip>*{flex:1;min-width:0}
+#lcStory .lcStrip i{height:5px;border-radius:4px;background:#38506a}
+#lcStory .lcStrip .on{background:#84ffe4;box-shadow:0 0 15px #00ffc4}
+#lcStory .lcStrip button.lit{background:#9affe8;color:#071829;box-shadow:0 0 30px #4ef9ff88}
+#lcStory .lcRoad{position:absolute;inset:0;width:100%;height:100%;z-index:-1;touch-action:none}
+#lcStory .lcHud{background:#061322d9;padding:12px;border-radius:14px;margin-top:8px;font:bold 15px monospace}
+#lcStory .lcControls{margin-top:auto;display:flex;gap:10px}
+#lcStory .lcControls button{font-size:28px;height:60px;background:#09172dda;color:white;border:1px solid #b2dfff66}
+#lcStory .lcControls button:active{background:#27738e}
+@media(prefers-reduced-motion:reduce){.lcSnow,.lcScene{animation:none}}
+#lcStory .lcTop button{font-size:14px}
+#lcStory button:disabled{opacity:.64}
+#lcStory .lcTop .lcK{letter-spacing:.7px}
+#lcStory .lcStrip button{padding:10px 2px;font-size:14px}
+#lcStory .lcStoryBody .lcStrip button:disabled{opacity:1}
+#lcStory .lcStoryBody .lcStrip button.lit{background:#96ffea;color:#06122b}
+#lcStory .lcStoryBody .lcStrip button.lit:disabled{transform:translateY(-5px)}
+#screen .skyline,#preview .skyline{aspect-ratio:1.75;background:linear-gradient(145deg,#04172c88,#07518569),var(--town) center 80%/135% auto}
+.skyline svg{height:100%}
+.lcCover .lcShade{background:linear-gradient(#021021b0,transparent 31%,#07142aaa 56%,#06101ef0 90%)}
+@media(max-height:500px) and (orientation:landscape){#lcStory:has(.lcRoad){padding:4px 10px}#lcStory .lcHud{position:absolute;top:3px;left:8px;margin:0;font-size:12px;padding:4px}#lcStory:has(.lcRoad) .lcTop{justify-content:end}#lcStory:has(.lcRoad) .lcK{display:none}#lcStory .lcControls button{height:46px}}
+</style></head><body><main><header><div><div class="brand">LIVE<span>CITY</span></div><div class="eyebrow" style="margin-top:6px">СЕРПУХОВ</div></div><div class="row"><div class="audio-bar"><button id="music" data-music class="alt sound-toggle">♫ Вкл</button><button id="sound" class="alt sound-toggle" aria-label="Звуковые эффекты">Эффекты ×</button><input id="volume" type="range" min="0" max="100" step="1" aria-label="Громкость музыки"></div><span class="chip">3.0</span></div></header><div id="status" class="status hide" role="status"></div><section id="gate"><div class="hero"><div class="eyebrow accent">ВТОРАЯ ЖИЗНЬ В СЕРПУХОВЕ</div><h1>Начни<br>с <span class="accent">нуля.</span></h1><p>LIVE CITY 2.0 · Выбери профессию, купи жильё и стань мэром Серпухова.</p></div><div id="preview"></div><div class="panel intro"><h2>Вход в город</h2><p>Эксклюзивно для подписчиков «Мой Серпухов».</p><a class="cta" href="https://t.me/moi_serpuhov">Подписаться</a><button class="alt" id="check">Проверить подписку</button><p class="note">Запускай игру через @serpuhov_live_bot.</p></div></section><section id="app" class="hide"><div id="screen"></div></section><footer>LIVE CITY · Игровые деньги не имеют реальной стоимости.</footer></main><nav id="nav" class="nav hide" aria-label="Навигация"></nav><script>
 const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();const $=id=>document.getElementById(id);let state=null,tab='home',busy=false,clock=null,noticeTimer=null;const api='https://poerjmdvjiceepeuxdbv.supabase.co/functions/v1/serpuhov-live';
 const money=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₵';
 const jobs=[{id:'courier',icon:'📦',title:'Курьер',desc:'Доставка заказов по городу',value:180,c:'green'},{id:'studio',icon:'🎧',title:'Студия',desc:'Смена на звукозаписи',value:220,c:'purple'},{id:'garage',icon:'🔧',title:'Автосервис',desc:'Ремонт и обслуживание',value:200,c:'blue'}];
@@ -384,7 +434,7 @@ function render(){if(!state)return;clearInterval(clock);const p=$('screen');p.re
 shortcuts(nav,[['home','Город'],['work','Карьера'],['rank','Рейтинг'],['play','Игры'],['more','Меню']],'dock');
 if(tab==='lights')lights.screen(p);if(tab==='more'){title(p,'Куда идём?');shortcuts(p,[['work','Работа'],['business','Бизнес'],['rank','Рейтинг'],['profile','Профиль'],['social','Общение'],['events','События'],['play','Игры'],['shop','Автосалон'],['estate','Жильё'],['market','Торги'],['office','Компании'],['hall','Мэрия']],'choices')}
 if(lifeUI.pages.includes(tab))lifeUI.screen(p);
-if(tab==='play')playScreen(p);if(tab==='events')v3Screen(p);
+if(tab==='play'){if(!round)winterStory.cover(p);playScreen(p);}if(tab==='events')v3Screen(p);
 
 if(tab==='business'){title(p,'Мой бизнес');wallet(p);b(p,'Нанять сотрудников',()=>go('office'),'alt');const list=state.businesses||[];const total=list.reduce((s,x)=>s+x.earned,0);const hero=panel(p,'green');el('div','НАКОПЛЕННЫЙ ДОХОД',hero,'eyebrow');el('div',money(total),hero,'amount accent');el('p','Доход начисляется за полные часы, максимум за 24 часа.',hero);const g=el('div',undefined,p,'stack');g.style.marginTop='14px';for(const x of businesses){const own=list.find(v=>v.kind===x.id);tile(g,{...x,desc:own?'Уровень '+own.level+' / 5 · '+money(x.rate*own.level)+' в час':money(x.rate)+' в час'},t=>{if(!own){const a=b(t,'Открыть · '+money(x.value),()=>call('biz_buy',{kind:x.id}));a.disabled=state.cash<x.value;}else{const a=b(t,'Забрать '+money(own.earned),()=>call('biz_collect',{kind:x.id}));a.disabled=!own.earned;const u=b(t,own.level===5?'Максимальный уровень':'Улучшить · '+money(x.value*own.level),()=>call('biz_upgrade',{kind:x.id}),'alt');u.disabled=own.level===5||state.cash+own.earned<x.value*own.level;}})}b(p,'Обновить доход',()=>call('biz_state'),'alt')}
 if(tab==='shop'){title(p,'Автосалон');wallet(p);b(p,'Торги между игроками',()=>go('market'),'alt');const g=el('div',undefined,p,'stack');for(const x of carModels){const owned=(state.cars||[]).find(v=>v.model===x.id);const a=panel(g,'car-card');carArt(a,x);const row=el('div',undefined,a,'row');el('h3',x.title,row);el('span',owned?'В ГАРАЖЕ':money(x.value),row,'tag');el('p','Скорость '+(x.speed+(owned?.tune||0)*5)+' · Тюнинг '+(owned?.tune||0)+'/5',a);if(!owned){const buy=b(a,'Купить · '+money(x.value),()=>call('auto_buy',{model:x.id,metric:rankMetric}));buy.disabled=state.cash<x.value;}else{const cost=Math.floor(x.value*(owned.tune+1)/4);const tune=b(a,owned.tune===5?'Максимальный тюнинг':'Тюнинг · '+money(cost),()=>call('auto_tune',{model:x.id,metric:rankMetric}),'alt');tune.disabled=owned.tune===5||state.cash<cost;const race=b(a,'Тренировка на закрытой трассе',()=>beginRace(x));race.disabled=Date.parse(state.race?.nextRace||'')>Date.now();}}title(p,'Недвижимость и коллекция');const old=el('div',undefined,p,'grid');items.forEach(x=>tile(old,x,t=>{const owned=state.assets.includes(x.id);const a=b(t,owned?'В коллекции ✓':money(x.value),()=>call('city_buy',{item:x.id}));a.disabled=owned||state.cash<x.value}));el('p','Заезды пока одиночные: результат зависит от скорости и тюнинга. Не реальные гонки между игроками.',p,'note');b(p,'Обновить гараж',()=>call('auto_state',{metric:rankMetric}),'alt')}
@@ -542,7 +592,7 @@ const lifeUI=(()=>{
  el('div',(state.nickname||'Я')[0].toUpperCase(),head,'portrait');
  const a=el('div',undefined,head);el('strong',state.nickname||'Житель Серпухова',a);el('div',jobs2[x.grade]+' · '+x.shifts+' смен',a,'note');
  const z=link(head,x.place?'№ '+x.place:'Рейтинг','rank');z.className='place';
- map(p,x);
+ winterStory.cover(p);map(p,x);
  const h=panel(p,'life overview');row(h,'На руках',money(state.cash));row(h,'Состояние',money(x.total),true);
  el('p',gap(x),h);shift(h,x);
  const next=route(x)[x.grade];
@@ -634,13 +684,173 @@ const lifeUI=(()=>{
  }
  function preview(){
  const p=$('preview');if(!p||tg?.initData)return;
- map(p);const hint=box(p,'Карта города · обзор','Нажми на здание, чтобы узнать, что внутри.');
+ winterStory.cover(p);map(p);const hint=box(p,'Карта города · обзор','Нажми на здание, чтобы узнать, что внутри.');
  const descriptions=['Отработай смену за 250 ₵. После первой смены купи велосипед и стань курьером.','Отработай три смены и выдвигайся на выборы. Победитель выбирает бонус для всего города.','Комната на Ногинке стоит 1 800 ₵ и приносит 18 ₵ за час.','Открой кофейню за 900 ₵ и нанимай других игроков.','Покупай машины и квартиры у игроков. Аукцион длится час.'];
  p.querySelectorAll('.skyline button').forEach((btn,i)=>btn.onclick=()=>{hint.replaceChildren();el('h3',btn.textContent,hint);el('p',descriptions[i],hint)});
  const launch=el('a','Играть в Telegram',p,'cta');launch.href='https://t.me/serpuhov_live_bot?startapp'
  }
  return {pages,screen,act,preview}
 })();
+const winterStory=(()=>{
+ const key='lc:nara:1:'+(tg?.initDataUnsafe?.user?.id||'guest');
+ let data={step:0,ends:[],best:0},local=true,root,stop=()=>{},oldOverflow;
+ try{Object.assign(data,JSON.parse(localStorage.getItem(key)||'{}'))}catch{local=false}
+ const save=()=>{try{localStorage.setItem(key,JSON.stringify(data))}catch{local=false}};
+ const names=['Последняя частота','Голос в эфире','Развилка','Ночной рейс','Архив','Перезвон','Полночь'];
+ const add=(p,c,t,tag='div')=>el(tag,t,p,c);
+ function scenery(p){add(p,'lcScene');add(p,'lcShade');add(p,'lcSnow')}
+ function cover(p){
+ const c=add(p,'lcCover');scenery(c);add(c,'lcK','●   СЕРПУХОВ   /   23:47');add(c,'','ПОСЛЕДНЯЯ','h2').append(document.createElement('br'),'ЧАСТОТА');
+ add(c,'',data.step?names[data.step]+'  ·  Финалы '+data.ends.length+'/3':'Город погас. По радио ты слышишь свой голос из завтрашнего дня.','p');
+ b(c,data.step===6?'Посмотреть финал  →':data.step?'Продолжить сюжет  →':'Начать историю  →',open);
+ }
+ function open(){if(root)return;oldOverflow=document.body.style.overflow;document.body.style.overflow='hidden';root=add(document.body,'');root.id='lcStory';root.setAttribute('role','dialog');root.setAttribute('aria-label','Последняя частота');root.setAttribute('aria-modal','true');document.querySelector('main').inert=true;$('nav').inert=true;document.addEventListener('keydown',escape);page()}
+ function escape(e){if(e.key==='Escape')close()}
+ function close(){stop();root.remove();root=null;document.body.style.overflow=oldOverflow;document.querySelector('main').inert=false;$('nav').inert=false;document.removeEventListener('keydown',escape);document.querySelectorAll('.lcCover').forEach(c=>{let f=document.createDocumentFragment();cover(f);c.replaceWith(f)})}
+ function next(n){data.step=n;save();page()}
+ function clear(){stop();stop=()=>{};root.replaceChildren();root.scrollTop=0}
+ function top(t){let bar=add(root,'lcTop');add(bar,'lcK',t);const x=b(bar,'В город',close,'alt');x.focus({preventScroll:true});return bar}
+ function frame(k,title,txt){clear();scenery(root);root.style.setProperty('--focus',[50,25,72,50,5,96,55][data.step]+'%');top(k);let p=add(root,'lcStoryBody');add(p,'lcK','Серпухов  /  '+['23:47','23:48','23:50','23:53','23:56','23:59','00:00'][data.step]);add(p,'',title,'h2');add(p,'',txt,'p');return p}
+ const note=p=>add(p,'',local?'Контрольные точки и награды сохраняются на этом устройстве.':'Хранилище недоступно. Прогресс останется до закрытия страницы.','small');
+ function page(){
+ let p;const east=data.route===1;
+ switch(data.step){
+ case 0:
+ p=frame('СЮЖЕТ  /  ПРОЛОГ','Тринадцать минут','31 декабря. На мосту через Нару гаснут фонари. Старый приёмник в твоей машине включается сам. «Если слышишь меня, мы ещё можем успеть. Ищи станцию между 96 и 99…»');
+ b(p,'Включить приёмник',()=>next(1));note(p);break;
+ case 1:
+ p=frame('01  /  ЭФИР','Сквозь помехи','Настрой частоту. Чем ближе голос, тем больше делений загорится.');
+ const freq=add(p,'lcK'),strip=add(p,'lcStrip');for(let i=0;i<10;i++)add(strip,'',undefined,'i');
+ const dial=add(p,'',undefined,'input');dial.type='range';dial.min=900;dial.max=1050;dial.value=930;dial.setAttribute('aria-label','Частота радио');
+ let controls=add(p,'lcStrip');for(let i of [-1,1])b(controls,i<0?'− 0,1':'+ 0,1',()=>{dial.value=+dial.value+i;dial.oninput()},'alt');
+ const line=add(p,'','','p'),lock=b(p,'Принять сигнал',()=>next(2));
+ dial.oninput=()=>{let diff=Math.abs(+dial.value-976);freq.textContent=(dial.value/10).toFixed(1)+' FM';[...strip.children].forEach((a,i)=>a.className=i<10-Math.ceil(diff/5)?'on':'');lock.disabled=diff>1;line.textContent=diff<=1?'«Это ты. Ровно через сутки. Забери запись с фабрики, пока часы не пробили двенадцать».':diff<8?'«…девяносто семь и шесть…»':diff<24?'Слышен обрывок знакомого голоса.':'В эфире только треск.'};dial.oninput();break;
+ case 2:
+ p=frame('02  /  МАРШРУТ','Два голоса','На связь выходит Лера, дежурная с катка. «Дети ждут бой часов. Могу дать запись репетиции». Вторая волна зовёт на старую фабрику. Там сохранилась плёнка с голосом твоего отца.');
+ for(let i of [1,2])b(p,i===1?'Через каток · помочь Лере':'На фабрику · найти плёнку',()=>{data.route=i;next(3)},i===1?'':'alt');break;
+ case 3:
+ p=frame('03  /  НОЧНОЙ РЕЙС',east?'Дорога к катку':'Фабричная набережная','Собери '+(east?5:7)+' голубых импульсов для приёмника. Объезжай красные ограждения. Третье столкновение прервёт рейс.');
+ add(p,'','Меняй полосу стрелками или свайпом. Впереди 12 участков.','small');b(p,'Поехали',drive);b(p,'Изменить маршрут',()=>next(2),'alt');break;
+ case 4:
+ p=frame('04  /  ЗАПИСЬ',east?'Двенадцатый удар':'Голос отца',east?'Лера отдаёт кассету. Одиннадцать ударов, потом тишина. На обороте твой детский почерк. «Пап, последний я сыграю сам».':'В будке киномеханика лежит бобина. «Я записал весь город. Слышишь? Это ты ударил в колокол. Однажды я хочу услышать это снова».');
+ b(p,'Прослушать вторую сторону',()=>next(5));break;
+ case 5:chime();break;
+ case 6:
+ const titles=['Город поёт','Семейная волна','Завтра уже здесь'];
+ p=frame('ЭПИЛОГ  /  '+data.ends.length+' ИЗ 3',titles[data.end],['Ты передаёшь перезвон на каток. В паузе перед последним ударом дети хлопают в ладоши. Город загорается квартал за кварталом. Лера смеётся. «На следующий год сыграешь с нами?»','Ты оставляешь голос отца в семейном архиве. В полночь на домашнем приёмнике звучит забытый дуэт. В окне напротив кто-то зажигает первую гирлянду. За ней ещё сотню.','Ты нажимаешь запись. «Если слышишь меня, мы ещё можем успеть». Часы на панели показывают вчерашнее число. Теперь ты знаешь, кто вёл тебя по городу. На мосту вспыхивают фонари.'][data.end]);
+ add(p,'lcK','Новая окраска  /  '+['Северное сияние','Янтарь','Ультрафиолет'][data.end]);
+ add(p,'','Лучший рейс — '+data.best+' из 12 импульсов. Окраска включится в следующем рейсе. Городской рейтинг не меняется.','small');
+ b(p,'Другой маршрут',()=>next(2));b(p,'С начала',()=>next(0),'alt');b(p,'Вернуться в город',close,'alt');note(p);break;
+ }}
+ function chime(){
+ let p=frame('05  /  КОЛОКОЛА','Недостающий удар','На плёнке три колокола. Запомни порядок вспышек и повтори его. Последний удар добавишь ты.');
+ let line=add(p,'lcK',''),grid=add(p,'lcStrip'),seq=data.route===1?[0,2,1,2]:[2,0,1,0,2],at=0,timer;
+ let keys=['Низкий','Средний','Высокий'].map((t,i)=>b(grid,t,()=>hit(i),'alt'));
+ function flash(i){keys.forEach((v,j)=>v.classList.toggle('lit',i===j));if(i>=0&&soundOn&&audioCtx){let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=[294,440,587][i];g.gain.value=.12;g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.6);o.connect(g).connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.62)}}
+ function play(){clearTimeout(timer);at=0;let j=0;keys.forEach(k=>k.disabled=true);line.textContent='Запомни вспышки';function tick(){if(j===seq.length){keys.forEach(k=>k.disabled=false);line.textContent='Твой ход  ·  0 / '+j;return}flash(seq[j++]);timer=setTimeout(()=>{flash(-1);timer=setTimeout(tick,220)},550)}tick()}
+ function hit(i){clearTimeout(timer);flash(i);timer=setTimeout(()=>flash(-1),250);if(i!==seq[at]){line.textContent='Сбой. Начни с первого удара';at=0;return}if(++at===seq.length){clearTimeout(timer);ending();return}line.textContent='Верно  ·  '+at+' / '+seq.length}
+ b(p,'Повторить перезвон',play,'alt');b(p,'Показать порядок',()=>line.textContent=seq.map(i=>i+1).join(' → ')+'  (слева направо)','alt');stop=()=>clearTimeout(timer);play()
+ }
+ function ending(){let p=frame('ФИНАЛ  /  ВЫБОР','Кому передать запись?',data.route===1?'Лера ждёт у микрофона. На свободной частоте слышно, как ты заводишь машину тринадцать минут назад.':'Плёнка отца всё ещё крутится. В наушниках шум улицы и твой голос с моста. Можно ответить.');
+ for(let i of [data.route-1,2])b(p,['Всем на катке','Оставить в семье','Отправить себе в прошлое'][i],()=>{data.end=i;if(!data.ends.includes(i))data.ends.push(i);next(6)},i===2?'alt':'')}
+ function drive(){
+ clear();const canvas=add(root,'lcRoad',undefined,'canvas'),ctx=canvas.getContext('2d'),bar=top('РЕЙС  /  '+(data.route===1?'КАТОК':'ФАБРИКА')),pause=b(bar,'Пауза',toggle,'alt');pause.ariaLabel='Пауза';
+ const hud=add(root,'lcHud'),meter=add(hud,'lcStrip'),status=add(hud,''),controls=add(root,'lcControls');
+ for(let i=0;i<12;i++)add(meter,'',undefined,'i');
+ let target=0,x=0,elapsed=0,prev=0,score=0,hits=0,index=0,paused=false,raf,impact=0,boost=0,startX;
+ const need=data.route===1?5:7,interval=data.route===1?1.95:1.62;
+ let seed=1+Math.floor(Math.random()*32766),rand=()=>((seed=seed*16807%2147483647)/2147483647);
+ const waves=Array.from({length:12},(_,i)=>{let lane=Math.floor(rand()*3)-1;return {lane,block:((lane+2+(rand()>.5?1:0))%3)-1,time:3+i*interval}});
+ const snow=Array.from({length:110},()=>[rand(),rand(),rand()]);
+ const move=d=>{if(!paused)target=Math.min(1,Math.max(-1,target+d))};
+ for(let i of [-1,1]){let key=b(controls,i<0?'←':'→',()=>move(i),'alt');key.ariaLabel=i<0?'Влево':'Вправо'}
+ canvas.onpointerdown=e=>{startX=e.clientX;canvas.setPointerCapture(e.pointerId)};
+ canvas.onpointerup=e=>{let dx=e.clientX-startX;if(Math.abs(dx)>15)move(Math.sign(dx))};
+ function toggle(){paused=!paused;pause.textContent=paused?'Дальше':'Пауза';pause.ariaLabel=paused?'Продолжить':'Пауза';if(!paused){prev=0;raf=requestAnimationFrame(loop)}else{cancelAnimationFrame(raf);status.textContent='Пауза · нажми «Дальше», чтобы продолжить'}}
+ function blur(){if(!paused)toggle()}
+ function keyboard(e){if(e.repeat)return;if(['ArrowLeft','ArrowRight','KeyA','KeyD','KeyP'].includes(e.code)){e.preventDefault();if(e.code==='KeyP')toggle();else move(['ArrowLeft','KeyA'].includes(e.code)?-1:1)}}
+ document.addEventListener('keydown',keyboard);window.addEventListener('blur',blur);document.addEventListener('visibilitychange',blur);
+ stop=()=>{cancelAnimationFrame(raf);document.removeEventListener('keydown',keyboard);window.removeEventListener('blur',blur);document.removeEventListener('visibilitychange',blur)};
+ const bg=new Image();bg.src=getComputedStyle(document.documentElement).getPropertyValue('--town').trim().slice(4,-1).replace(/["']/g,'');
+ const paint=['#00e9bc','#ffac38','#ba79ff'][data.end]||'#58baff';
+ function loop(now){
+ if(paused)return;
+ let dt=prev?Math.min(.055,(now-prev)/1000):0;prev=now;elapsed+=dt;x+=(target-x)*(1-Math.exp(-dt*15));impact=Math.max(0,impact-dt);boost=Math.max(0,boost-dt);
+ let w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio,2);
+ if(!w||!h){raf=requestAnimationFrame(loop);return}
+ if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
+ let c=ctx;c.setTransform(dpr,0,0,dpr,0,0);
+ const y0=Math.min(h*.4,Math.max(145,h*.31)),y1=h-Math.max(125,h*.22),span=y1-y0;
+ function grad(y,v,...colors){let g=c.createLinearGradient(0,y,0,v);colors.forEach((s,i)=>g.addColorStop(i/(colors.length-1),s));return g}
+ function rect(color,X,Y,W,H){c.fillStyle=color;c.fillRect(X,Y,W,H)}
+ function poly(color,...a){c.fillStyle=color;c.beginPath();for(let i=0;i<a.length;i+=2)c.lineTo(a[i],a[i+1]);c.closePath();c.fill()}
+ function glow(X,Y,r,color){let g=c.createRadialGradient(X,Y,0,X,Y,r);g.addColorStop(0,color);g.addColorStop(1,color.startsWith('#')&&color.length>=7?color.slice(0,7)+'00':'transparent');rect(g,X-r,Y-r,r*2,r*2)}
+ const bend=Math.sin(elapsed*.67)*w*.085,mid=z=>w/2+bend*(1-z)**2,unit=z=>w*(.025+.265*z),Y=z=>y0+span*z,X=(l,z)=>mid(z)+unit(z)*l;
+ rect('#243455',0,0,w,h);
+ if(bg.naturalWidth)c.drawImage(bg,-w*.22+bend*.6,0,w*1.44,y0*1.25);
+ rect(grad(0,y0,'#02132cba','#112c6155','#81a7d6a1'),0,0,w,y0);
+ rect(grad(y0,h,'#90bce2','#325787','#101930'),0,y0,w,h);
+ let end=(h-y0)/span;
+ for(let j=40;j>=0;j--){
+ let z=1/((j+1-(elapsed*5%1))*.32+.51);if(z>end)continue;
+ for(let side of [-1,1]){
+ let n=(j+Math.floor(elapsed*5)+side*7+200)%17;
+ let a=X(side*(2.15+(n*7%5)*.33),z),v=Y(z),q=unit(z)*(.8+(n*11%9)/7);
+ if(a<-q||a>w+q)continue;
+ rect('#1a2e47',a-q*.04,v-q*.68,q*.08,q*.7);
+ for(let k=0;k<4;k++){
+ let r=q*(.36-k*.049),b=v-q*(.07+k*.2);
+ poly('#132f46',a-r,b,a,b-q*.49,a+r,b,a,b+q*.06);
+ poly('#96bad5',a-r,b-q*.04,a,b-q*.52,a+r,b-q*.04,a+r*.3,b-q*.16,a,b-q*.07,a-r*.2,b-q*.19);
+ poly('#d5e5f6',a-r,b-q*.04,a,b-q*.52,a-r*.16,b-q*.21)
+ }
+ }}
+ function band(a,f,g,l,r){poly(a,X(l,f),Y(f),X(r,f),Y(f),X(r,g),Y(g),X(l,g),Y(g))}
+ for(let i=0;i<90;i++){let f=i*end/90,g=(i+1.1)*end/90;
+ band(grad(y0,h,'#697995','#253656','#0d192f','#15233c'),f,g,-1.55,1.55);
+ for(let s of [-1,1]){
+ band('#effbff',f,g,1.49*s,1.53*s);
+ if((1/(f+.11)*4+elapsed*2.9)%1<.52)band('#ffdea1',f,g,.48*s,.52*s);
+ for(let n of [.16,.84,1.16])band('#8bafd412',f,g,(n-.05)*s,(n+.05)*s)
+ }}
+ for(let j=8;j>=0;j--){let z=1/((j+1-(elapsed*2.2%1))*.6+.56);if(z>end)continue;
+ for(let s of [-1,1]){let a=X(s*1.68,z),v=Y(z),q=unit(z),lamp=a-s*q*.42;
+ rect('#15253a',a-q*.019,v-q*1.73,q*.038,q*1.73);poly('#162337',a,v-q*1.72,lamp,v-q*1.86,lamp,v-q*1.81,a,v-q*1.65);
+ glow(lamp,v-q*1.8,q*.62,'#ffc056ed');rect('#fff4cf',lamp-q*.09,v-q*1.82,q*.18,q*.048);
+ glow(a,v,q*.48,'#ffd39777');poly('#ffd59620',lamp,v,lamp+q*.17,v+q*1.6,lamp-q*.1,v+q*1.3);
+ }}
+ for(let j=waves.length-1;j>=index;j--){let a=waves[j],t=a.time-elapsed;if(t>3.1)continue;let z=(1/(1+t*1.45)-.18)/.82;if(z<0)continue;
+ let v=Y(z),q=unit(z),u=X(a.block,z);
+ c.save();c.translate(u,v);c.scale(q/100,q/100);
+ rect('#10172e',-31,-31,6,31);rect('#10172e',25,-31,6,31);rect('#ff4639',-39,-38,78,27);
+ for(let k=-38;k<32;k+=24)poly('#fff1dc',k,-12,k+11,-12,k+21,-37,k+10,-37);
+ for(let k of [-32,32]){glow(k,-40,30,'#ff421e');rect('#ffdb7b',k-4,-44,8,7)}c.restore();
+ u=X(a.lane,z);glow(u,v-q*.32,q*.58,'#00dcff');glow(u,v,q*.4,'#47e6ff99');
+ c.save();c.translate(u,v-q*.33);c.rotate(Math.PI/4);c.strokeStyle='#87ffff';c.lineWidth=q*.043;c.strokeRect(-q*.16,-q*.16,q*.32,q*.32);rect('#fff',-q*.08,-q*.08,q*.16,q*.16);c.restore()}
+ if(elapsed>=waves[index].time){
+ let a=waves[index];if(Math.abs(x-a.lane)<.55){score++;boost=.36;effectTone();meter.children[index].className='on'}
+ else if(Math.abs(x-a.block)<.46){hits++;impact=.38;if(soundOn)tg?.HapticFeedback?.impactOccurred?.('medium')}
+ index++;
+ if(hits>=3||index===12){if(hits<3&&score>=need){data.best=Math.max(score,data.best);next(4)}else{let p=frame('РЕЙС ПРЕРВАН',hits>=3?'Замело дорогу':'Сигнал потерян','Собрано '+score+' из нужных '+need+'. Держись в полосе с голубым ромбом. Пустая полоса тоже безопасна.');b(p,'Повторить рейс',drive);b(p,'Выбрать другой путь',()=>next(2),'alt')}return}}
+ status.textContent='◇ '+score+'/'+need+'   ·   Удары '+hits+'/3   ·   '+index+'/12';
+ c.save();c.translate(X(x,1),y1);let u=Math.min(unit(1)/110,h/740);c.scale(u,u);c.rotate((x-target)*.09);
+ glow(0,8,85,boost?'#33ecff':'#000a');
+ for(let s of [-1,1]){rect('#040912',s*38-10,-9,20,35);glow(s*37,24,30,'#ed113d99');poly('#ff234238',s*43,4,s*32,7,s*28,94,s*47,115)}
+ poly(grad(-52,21,'#ecffff',paint,'#142d52',paint,'#0b1325'),-51,13,-53,-13,-45,-23,-32,-48,-22,-52,22,-52,32,-48,45,-23,53,-13,51,13,39,20,-39,20);
+ poly(grad(-47,-20,'#476182','#090f25'),-40,-22,-29,-45,29,-45,40,-22);
+ poly('#baf6ff50',-37,-24,-27,-43,12,-43,-21,-24);
+ rect('#071021',-48,-13,96,18);rect('#ff233d',-45,-10,90,3);rect('#070a16',-43,12,86,8);
+ for(let s of [-1,1]){glow(s*35,-6,26,'#ff002e');rect('#fff0d6',s*34-11,-9,22,3);rect('#ff1439',s*34-10,-4,20,3);rect('#a7bcd1',s*32-6,14,12,4)}
+ rect('#eaf4ff',-13,1,26,8);c.fillStyle='#061322';c.font='bold 6px monospace';c.textAlign='center';c.fillText('LIVE',0,7);c.restore();
+ for(let [a,v,r] of snow)rect('#ffffffad',((a+elapsed*.055)%1)*w,((v+elapsed*(r+.3)*.51)%1)*h,1+r,1+r*4);
+ if(impact)rect('rgba(255,35,23,'+impact*.65+')',0,0,w,h);
+ raf=requestAnimationFrame(loop)}
+ raf=requestAnimationFrame(loop)
+ }
+ return {cover}
+})();
+
 lifeUI.preview();$('check').onclick=()=>call('auto_state');if(tg?.initData){introSplash();call('auto_state');}
 </script></body></html>
+
 
